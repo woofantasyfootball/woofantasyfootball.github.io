@@ -1,4 +1,4 @@
-/* 2026 league transactions from ESPN's activity feed (adds, drops, waiver claims, trades), pulled Nov 24 2026.
+/* 2026 league transactions from ESPN's activity feed (adds, drops, waiver claims, trades), pulled Dec 1 2026.
    Format per line: date|kind|manager|addName|addPos|dropName|dropPos   kind: F free agent, W waiver claim, D drop only
    Trades: date|T|from>to>Player|POS~from>to>Player|POS... */
 const TX_RAW = `2026-08-10|F|sop|Jaguars D/ST|DST|Browns D/ST|DST
@@ -170,7 +170,19 @@ const TX_RAW = `2026-08-10|F|sop|Jaguars D/ST|DST|Browns D/ST|DST
 2026-11-20|F|sop|Elic Ayomanor|WR|Ryan Flournoy|WR
 2026-11-22|F|jaxon|Kenny Gainwell|RB|Giants D/ST|DST
 2026-11-22|F|ron|Fernando Mendoza|QB|
-2026-11-22|F|ron|Courtland Sutton|WR|`;
+2026-11-22|F|ron|Courtland Sutton|WR|
+2026-11-25|W|sebas|49ers D/ST|DST|Bills D/ST|DST
+2026-11-25|W|sop|Antonio Williams|WR|Elic Ayomanor|WR
+2026-11-25|W|jaxon|Will Shipley|RB|
+2026-11-25|F|sop|Jacory Croskey-Merritt|RB|Alvin Kamara|RB
+2026-11-26|F|kurt|Brandon Aiyuk|WR|Tyreek Hill|WR
+2026-11-26|F|dom|Cowboys D/ST|DST|Lions D/ST|DST
+2026-11-26|F|rob|Deshaun Watson|QB|Cam Ward|QB
+2026-11-26|F|rob|Chargers D/ST|DST|Chiefs D/ST|DST
+2026-11-26|F|paul|J.J. McCarthy|QB|Aaron Rodgers|QB
+2026-11-26|F|ron|Brenton Strange|TE|Commanders D/ST|DST
+2026-11-26|F|sop|Kaelon Black|RB|Woody Marks|RB
+2026-11-28|W|ron|Commanders D/ST|DST|Ravens D/ST|DST`;
 const TX = TX_RAW.split("\n").map((l) => {
   const f = l.split("|"), date = f[0], kind = f[1];
   if (kind === "T") {
