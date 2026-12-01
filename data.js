@@ -110,8 +110,8 @@ const TRENDS = [ { wk:9, tnf:["Bucky Irving",150,"hit"], mnf:["Dalton Kincaid",5
    {sop} style tokens become manager links. Casual voice, no em dashes, facts only. */
 const HEADLINES = {
   week: 13,
-  lead: { title: "{jp} puts up 71.34,", em: "and #GILLMODE takes the 1 seed.",
-          text: "JP had the lowest score of the season and his third straight loss, and Jaxon jumped him for the top seed. Jaxon, JP and Sam are all 8-4 with two weeks left, and only two of them get the bye. Jaxon also has the most points in the league by 83.00. Next up for him is Kurt, whose lineup averages 131.4 to Jaxon's 119.3." },
+  lead: { title: "Three teams at 8-4,", em: "and only two byes.",
+          text: "{jaxon} took over the 1 seed with 148.24, the top score of the week, and leads the league in points by 83.00. {jp} and {sam} are right there at 8-4 too, with two weeks left. Jaxon gets Kurt next, whose lineup averages 131.4 to Jaxon's 119.3. Sam has won four straight and has the best lineup average of the week at 135.5." },
   side: [
     { t: "{jp} tries to stop the slide vs {sop}", s: "JP has lost three straight. Sop is 6-6 and holding the 6 seed, tied with Sebas. JP's lineup averages 124.7, Sop's is at 121.6." },
     { t: "{sam} goes for five straight vs {rob}", s: "Sam has won four in a row and has the best lineup average of the week at 135.5. Rob has lost four straight and is two games out of 6th with two to play. His lineup averages 125.3." },
