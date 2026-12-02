@@ -119,6 +119,66 @@ const HEADLINES = {
     { t: "{sebas} gets {paul} with 6th on the line", s: "Sebas is 6-6 and tied with Sop for the last playoff spot. Paul is 1-11 and locked into the 10 seed. Sebas's lineup averages 133.8, Paul's is at 114.2." }
   ]
 };
+/* ===== Playoff paths (Weeks 13-14). 3 million sims, tiebreaker = total points scored (ESPN setting).
+   Rebuild or remove after each week; delete the whole object once seeds are set. Lines can be "text" or ["text", ["sub", "sub"]]. ===== */
+const SCENARIOS = {
+  asOf: "Before Week 13",
+  left: { sebas: ["paul", "ron"], rob: ["sam", "jaxon"], dom: ["ron", "sop"], jp: ["sop", "kurt"], kurt: ["jaxon", "jp"],
+          sop: ["jp", "dom"], paul: ["sebas", "sam"], sam: ["rob", "paul"], jaxon: ["kurt", "rob"], ron: ["dom", "sebas"] },
+  odds: [ ["jaxon", 100, 70], ["sam", 100, 61], ["jp", 100, 49], ["kurt", 95, 19], ["sebas", 81, 0], ["sop", 67, 0], ["dom", 54, 0], ["ron", 3, 0], ["rob", 0.1, 0], ["paul", 0, 0] ],
+  bye: [
+    { m: "jaxon", tag: "70% bye", lines: [
+      "Win both and the bye is locked.",
+      "Win one and he only misses if {sam} AND {jp} both win out. He has the most points, so he wins every tie at 9-5.",
+      "Lose both (3.5%) and he needs Sam to lose to {rob} AND {paul}, then win a points tiebreak." ] },
+    { m: "sam", tag: "61% bye", lines: [
+      "Win both (Rob, Paul) and it's 94%. He only misses if Jaxon or JP also goes 10-4, since Sam has the fewest points of the three (58 behind JP, 141 behind Jaxon).",
+      "Split and it drops to 30%. Best shot then is JP losing to {sop} AND Rob beating Jaxon (79%).",
+      "Lose both and there's no bye." ] },
+    { m: "jp", tag: "49% bye", lines: [
+      "Beat Sop and {kurt} and the bye is locked.",
+      "Split and he needs Sam to slip. If Rob beats Sam it's 97%. If Sam wins out it's 6 to 24%.",
+      "Lose both and there's no bye." ] },
+    { m: "kurt", tag: "19% bye", lines: [
+      ["Has to beat Jaxon AND JP. Even then he needs one of these:", ["Sam loses to Rob or Paul (92%)", "or Rob beats Jaxon in Week 14 (87%)"]],
+      "If he beats both but Sam and Jaxon win their other games, it's 4%." ] }
+  ],
+  race: [
+    { m: "jaxon", tag: "Locked in", lines: [ "{jaxon}, {jp} and {sam} are basically in. They're playing for the bye." ] },
+    { m: "kurt", tag: "95%", lines: [
+      "One win clinches.",
+      "Lose both and he's still in 78% of the time, and 95% if {ron} beats {dom}.",
+      "Worst case: Dom beats Ron, {sop} beats JP and {sebas} wins out. Then it's 16% and comes down to points." ] },
+    { m: "sebas", tag: "81%", lines: [
+      "Beat {paul} AND Ron and he's in.",
+      ["Split and he's 7-7. The big helper is Ron beating Dom in Week 13 (92%).", ["If Dom beats Ron, he needs JP to beat Sop (56%).", "If Sop beats JP too, it's down to 14 to 18%."]],
+      "Lose both and he's out (1%)." ] },
+    { m: "sop", tag: "67%", lines: [
+      "Beat JP AND Dom and he's in.",
+      ["Lose to JP, beat Dom:", ["In if Ron beats Dom in Week 13.", "If Dom beats Ron, he needs Sebas to lose to Paul or Ron (74 to 83%). If Sebas wins out, it's 11%."]],
+      ["Beat JP, lose to Dom:", ["Needs Sebas to lose at least once (69 to 79%), then has to win a points tiebreak at 7-7.", "If Sebas loses both it's a lock. If Sebas wins out, it's 10%."]],
+      "Lose both: 2%. Even with Sebas losing both he only gets in 35% of the time." ] },
+    { m: "dom", tag: "54%", lines: [
+      "Beat Sop in Week 14 and he's in, no matter what.",
+      ["Beat Ron, lose to Sop and he's 8-6 with the fewest points of any contender:", ["In if JP beats Sop OR Paul beats Sebas.", "Only in trouble if Sop beats JP AND Sebas wins out (22%). Then he needs Kurt to lose both."]],
+      "Lose both and he's out." ] },
+    { m: "ron", tag: "3%", lines: [
+      "Has to beat Dom AND Sebas, plus Paul has to beat Sebas in Week 13.",
+      ["Then he needs Sop not to finish 7-7 and pass him on points:", ["If JP beats Sop, Ron is in.", "If Sop beats JP, Sop also has to beat Dom. If Sop beats JP and loses to Dom, Ron is out."]],
+      "Anything less and he's out." ] },
+    { m: "rob", tag: "0.1%", lines: [
+      ["Needs all of this:", ["Rob beats Sam AND Jaxon", "Sebas loses to Paul AND Ron", "Sop loses to JP AND Dom", "Dom beats Ron"]],
+      "Then Rob, Sop, Sebas and Ron are all 6-8 and it goes to points. Rob has to outscore Sop by 57+ and Sebas by 44+ over the two weeks, and stay ahead of Ron (Rob leads him by 40.5)." ] },
+    { m: "paul", tag: "Eliminated", lines: [
+      "Still has a say. Beating Sebas in Week 13 helps Sop, Dom and Ron. And the 24 Hour Bar Challenge is waiting." ] }
+  ],
+  key: [
+    ["Wk 13", "dom", "ron", "A Ron win is huge for Sop, Sebas and Kurt."],
+    ["Wk 13", "kurt", "jaxon", "The bye race."],
+    ["Wk 14", "dom", "sop", "Dom wins, he's in. Sop wins, he's probably in."],
+    ["Wk 14", "kurt", "jp", "Could decide a bye."]
+  ]
+};
 /* RECAPS[year][week] = [{ a, b, t: headline, x: write-up }]. a/b match the game's managers in any order. */
 const RECAPS = { 2026: {
   12: [

@@ -52,7 +52,10 @@ A week counts as final only when every matchup in it has a winner set (not "UNDE
      biggest storyline, and 4 `side` items ("Around the league"). Use `{managerKey}` tokens for links.
      Drop the optional `kicker` field (it's only for breaking news, like a midweek trade; it turns the lead red and adds a BREAKING ticker item).
    - Voice for both: like the existing ones. Casual, a little trash talk, never mean, every number must be right. No em dashes.
-6. **index.html**: update any hard-coded week text (lead story, "Week N Matchups", Rosters subtitle, footer "through Week N of 2026"). Grep for the old week number.
+6. **data.js `SCENARIOS`** (Playoff Picture > Paths to the Playoffs): only during Weeks 13-14. After Week 13, rerun the
+   simulation for Week 14 (tiebreaker = total points scored) and rewrite odds, `left`, and every team's lines with specific
+   scenarios. Once seeds are final after Week 14, delete the whole SCENARIOS object (the section hides itself).
+7. **index.html**: update any hard-coded week text (lead story, "Week N Matchups", Rosters subtitle, footer "through Week N of 2026"). Grep for the old week number.
 
 SIGNS and TRENDS: any pick marked "open" from the finished week gets settled. "hit" if that player scored a touchdown in that game (anytime TD), "miss" if not. Check the box score on a sports site. Leave LAST_PLACE, punishments and side bets alone unless the user asked.
 
