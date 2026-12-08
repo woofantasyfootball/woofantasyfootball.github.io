@@ -1,4 +1,4 @@
-/* ===== Woo Fantasy League data. ESPN league 848216391, pulled Dec 1 2026, plus the league history doc. ===== */
+/* ===== Woo Fantasy League data. ESPN league 848216391, pulled Dec 8 2026, plus the league history doc. ===== */
 const MANAGERS = {
   sop:   { name: "Sop",   full: "Michael Sopko",      aka: "" ,   div: "East" },
   kurt:  { name: "Kurt",  full: "Kurt Sommerfeld",    aka: "",    div: "West" },
@@ -20,29 +20,29 @@ const STANDINGS = {
   2023: [["sop","Sop's RaftusBeerNelk",4,10,1456.24,1691.82,8,7],["kurt","Stroke my Chubb",10,4,1608.12,1513.3,2,3],["sam","Team PAPA",3,11,1534.76,1814.28,10,8],["paul","Your Ass Hurts",7,7,1731.04,1702.12,5,1],["rob","Bijan Mustard",3,11,1605.8,1758.24,9,9],["jaxon","Jerryatric MFs",7,7,1671.06,1603.82,6,2],["sebas","Amon a Mission",10,4,1876.24,1709.76,3,6],["ron","Fanta Claus is Coming 2 Town",9,5,1762.62,1600.14,4,5],["dom","Easy pickens",6,8,1688.58,1720.4,7,10],["jp","The Infinity Stone Feelers",11,3,1749.3,1569.88,1,4]],
   2024: [["sop","Sop's RaftusBeerNelk",8,6,1684,1694.3,4,5],["kurt","Just Cage Me",6,8,1788.84,1709.76,7,9],["sam","Team PAPA",7,7,1685.82,1703.48,5,4],["paul","Your Ass Hurts",7,7,1824.98,1678.28,2,3],["rob","Bijan Mustard",5,9,1670.12,1656.78,8,8],["jaxon","Dugg Slug",5,9,1642.06,1702.86,9,10],["sebas","Amon a Mission",11,3,1913.66,1668.7,1,2],["ron","Fanta Claus is Coming 2 Town",7,7,1504.46,1643.7,6,6],["dom","Easy pickens",5,9,1487.42,1823.1,10,7],["jp","The Infinity Stone Feelers",9,5,1680.8,1601.2,3,1]],
   2025: [["sop","Sop's RaftusBeerNelk",11,3,1809.94,1574.52,1,1],["kurt","LAMBO",5,9,1527.1,1634.66,9,9],["sam","Team PAPA",6,8,1517.96,1609.8,8,10],["paul","Your Ass Hurts",6,8,1663.96,1644.1,6,2],["rob","Do it for Skat",10,4,1938.4,1634.16,3,5],["jaxon","Jack Me Goff",7,7,1554.46,1716.3,5,6],["sebas","Amon a Mission (kinda)",7,7,1653.5,1755.68,4,3],["ron","Fanta Claus Coming 2 Town",8,6,1653.22,1611.4,2,4],["dom","King of the hill",4,10,1527.4,1610.1,10,8],["jp","3Time",6,8,1618.38,1673.6,7,7]],
-  2026: [["sop","Ohio State University",6,6,1494.54,1495.92,6,0],["kurt","Bada Bing",7,5,1510.34,1429.62,4,0],["sam","Team PAPA",8,4,1458,1306.02,3,0],["paul","WHEN THEY GO?",1,11,1213.66,1553.96,10,0],["rob","Do it for Roj",4,8,1437.58,1486.3,9,0],["jaxon","#GILLMODE",8,4,1598.94,1399.02,1,0],["sebas","Bomb Squad",6,6,1481.22,1437.56,7,0],["ron","Fantsgiving",5,7,1397.06,1504.26,8,0],["dom","Likely to lose",7,5,1338.82,1442.2,5,0],["jp","3Time",8,4,1515.94,1391.24,2,0]]
+  2026: [["sop","Ohio State University",6,7,1592.22,1630.1,6,0],["kurt","Bada Bing",7,6,1594.54,1528.16,4,0],["sam","Team PAPA",8,5,1558.42,1434.98,3,0],["paul","WHEN THEY GO?",2,11,1315.38,1655.12,10,0],["rob","Do it for Roj",5,8,1566.54,1586.72,9,0],["jaxon","#GILLMODE",9,4,1697.48,1483.22,1,0],["sebas","Bomb Squad",6,7,1582.38,1539.28,7,0],["ron","Fanta Claus is Coming 2 Town",6,7,1536.52,1606.38,8,0],["dom","Likely to lose",7,6,1440.94,1581.66,5,0],["jp","3Time",9,4,1650.12,1488.92,2,0]]
 };
 
 /* Head to head, rows/cols in ORDER. "regW.regL.playoffW.playoffL" (playoffs = championship bracket only) */
 const H2H = {
-  sop:["0.0.0.0","2.4.0.0","9.3.0.1","7.2.1.0","6.6.0.0","2.4.0.0","4.7.0.1","4.4.0.0","5.7.1.0","3.3.0.0"],
-  kurt:["4.2.0.0","0.0.0.0","4.2.0.0","7.5.0.0","3.3.0.0","6.5.0.1","3.4.0.1","8.4.0.1","5.5.0.0","6.6.0.0"],
-  sam:["3.9.1.0","2.4.0.0","0.0.0.0","4.2.0.0","3.8.0.0","2.5.0.0","5.7.0.0","5.4.0.0","6.6.0.1","4.3.0.0"],
-  paul:["2.7.0.1","5.7.0.0","2.4.0.0","0.0.0.0","3.4.2.0","5.7.1.0","2.4.1.1","7.5.0.0","2.4.0.1","6.6.2.0"],
-  rob:["6.6.0.0","3.3.0.0","8.3.0.0","4.3.0.2","0.0.0.0","5.4.0.0","3.9.0.0","1.5.0.0","2.10.0.0","2.5.0.0"],
-  jaxon:["4.2.0.0","5.6.1.0","5.2.0.0","7.5.0.1","4.5.0.0","0.0.0.0","1.6.0.0","6.6.0.0","3.3.1.1","8.4.0.1"],
-  jp:["7.4.1.0","4.3.1.0","7.5.0.0","4.2.1.1","9.3.0.0","6.1.0.0","0.0.0.0","5.1.1.0","6.6.2.0","3.6.2.0"],
-  dom:["4.4.0.0","4.8.1.0","4.5.0.0","5.7.0.0","5.1.0.0","6.6.0.0","1.5.0.1","0.0.0.0","1.5.0.0","5.6.0.0"],
-  sebas:["7.5.0.1","5.5.0.0","6.6.1.0","4.2.1.0","10.2.0.0","3.3.1.1","6.6.0.2","5.1.0.0","0.0.0.0","4.2.0.1"],
-  ron:["3.3.0.0","6.6.0.0","3.4.0.0","6.6.0.2","5.2.0.0","4.8.1.0","6.3.0.2","6.5.0.0","2.4.1.0","0.0.0.0"]
+  sop:["0.0.0.0","2.4.0.0","9.3.0.1","7.2.1.0","6.6.0.0","2.4.0.0","4.8.0.1","4.4.0.0","5.7.1.0","3.3.0.0"],
+  kurt:["4.2.0.0","0.0.0.0","4.2.0.0","7.5.0.0","3.3.0.0","6.6.0.1","3.4.0.1","8.4.0.1","5.5.0.0","6.6.0.0"],
+  sam:["3.9.1.0","2.4.0.0","0.0.0.0","4.2.0.0","3.9.0.0","2.5.0.0","5.7.0.0","5.4.0.0","6.6.0.1","4.3.0.0"],
+  paul:["2.7.0.1","5.7.0.0","2.4.0.0","0.0.0.0","3.4.2.0","5.7.1.0","2.4.1.1","7.5.0.0","3.4.0.1","6.6.2.0"],
+  rob:["6.6.0.0","3.3.0.0","9.3.0.0","4.3.0.2","0.0.0.0","5.4.0.0","3.9.0.0","1.5.0.0","2.10.0.0","2.5.0.0"],
+  jaxon:["4.2.0.0","6.6.1.0","5.2.0.0","7.5.0.1","4.5.0.0","0.0.0.0","1.6.0.0","6.6.0.0","3.3.1.1","8.4.0.1"],
+  jp:["8.4.1.0","4.3.1.0","7.5.0.0","4.2.1.1","9.3.0.0","6.1.0.0","0.0.0.0","5.1.1.0","6.6.2.0","3.6.2.0"],
+  dom:["4.4.0.0","4.8.1.0","4.5.0.0","5.7.0.0","5.1.0.0","6.6.0.0","1.5.0.1","0.0.0.0","1.5.0.0","5.7.0.0"],
+  sebas:["7.5.0.1","5.5.0.0","6.6.1.0","4.3.1.0","10.2.0.0","3.3.1.1","6.6.0.2","5.1.0.0","0.0.0.0","4.2.0.1"],
+  ron:["3.3.0.0","6.6.0.0","3.4.0.0","6.6.0.2","5.2.0.0","4.8.1.0","6.3.0.2","7.5.0.0","2.4.1.0","0.0.0.0"]
 };
 /* Championship bracket record [W, L] 2021-2025 */
 const PLAYOFFS = { sop:[2,2], kurt:[0,3], sam:[1,1], paul:[6,3], rob:[0,2], jaxon:[2,3], jp:[8,1], dom:[1,1], sebas:[3,5], ron:[2,4] };
-/* All-play record (vs every team, every week), regular season 2021 through 2026 wk 12 */
-const ALLPLAY = { sop:[363,375], kurt:[384,354], sam:[322,416], paul:[361,377], rob:[373,365], jaxon:[370,368], jp:[386,352], dom:[339,399], sebas:[440,298], ron:[352,386] };
+/* All-play record (vs every team, every week), regular season 2021 through 2026 wk 13 */
+const ALLPLAY = { sop:[364,383], kurt:[384,363], sam:[325,422], paul:[366,381], rob:[380,367], jaxon:[372,375], jp:[394,353], dom:[345,402], sebas:[444,303], ron:[361,386] };
 /* Weekly highest and lowest score counts, regular season */
-const WEEK_HIGH = { sop:7, kurt:6, sam:6, paul:10, rob:8, jaxon:8, jp:11, dom:5, sebas:14, ron:7 };
-const WEEK_LOW  = { sop:9, kurt:4, sam:10, paul:6, rob:8, jaxon:9, jp:7, dom:8, sebas:5, ron:16 };
+const WEEK_HIGH = { sop:7, kurt:6, sam:6, paul:10, rob:8, jaxon:8, jp:11, dom:5, sebas:14, ron:8 };
+const WEEK_LOW  = { sop:9, kurt:5, sam:10, paul:6, rob:8, jaxon:9, jp:7, dom:8, sebas:5, ron:16 };
 
 /* Game lists: [year, week, R/P/C (regular, playoff, consolation), manager, team, points, opponent, opp points] */
 const TOP_SCORES = [[2021,14,"R","dom","Two girls one kupp",212.32,"sop",159.72],[2023,5,"R","rob","Bijan Mustard",193.28,"sebas",82.46],[2024,15,"P","sam","Team PAPA",192.38,"sop",144.62],[2024,9,"R","kurt","Just Cage Me",191.74,"dom",85.1],[2023,3,"R","ron","Fanta Claus is Coming 2 Town",181.38,"paul",166.78],[2024,14,"R","sam","Team PAPA",181.38,"dom",98.64],[2023,12,"R","sebas","Amon a Mission",179.56,"dom",145.24],[2024,16,"P","sebas","Amon a Mission",175.28,"sam",136.46],[2022,9,"R","sop","Sop's RaftusBeerNelk",174.22,"sam",106],[2025,10,"R","sop","Sop's RaftusBeerNelk",172.84,"jaxon",104.9]];
@@ -51,24 +51,24 @@ const HIGH_LOSSES = [[2023,3,"R","paul","Your Ass Hurts",166.78,"ron",181.38],[2
 const LOW_WINS = [[2021,10,"R","jp","The Gaunlet",79.38,"jaxon",71.64],[2025,12,"R","kurt","LAMBO",87.92,"ron",87.62],[2025,1,"R","dom","King of the hill",88.24,"kurt",83.96],[2021,15,"P","paul","Vern Cinameet",89.2,"rob",84.34],[2023,17,"P","paul","Your Ass Hurts",89.58,"jaxon",80.6]];
 /* Margins: [year, week, type, winner, winner pts, loser, loser pts, margin] */
 const BLOWOUTS = [[2023,5,"R","rob",193.28,"sebas",82.46,110.82],[2024,9,"R","kurt",191.74,"dom",85.1,106.64],[2024,12,"R","sebas",158.98,"dom",72.92,86.06],[2024,14,"R","sam",181.38,"dom",98.64,82.74],[2026,8,"R","sebas",153.48,"dom",71.5,81.98],[2026,9,"R","jaxon",163.22,"ron",82.76,80.46],[2023,11,"R","sebas",136.5,"sop",60.3,76.2],[2023,4,"R","dom",147.9,"sam",73.58,74.32],[2023,13,"R","ron",172.26,"sam",98.38,73.88],[2021,16,"P","sebas",168.06,"paul",94.22,73.84]];
-const NAILBITERS = [[2024,3,"R","ron",152.58,"paul",152.54,0.04],[2025,17,"C","jp",101.3,"dom",101.14,0.16],[2025,2,"R","jp",124,"sam",123.78,0.22],[2022,17,"P","jp",129.52,"ron",129.26,0.26],[2021,10,"R","sop",98.14,"sebas",97.84,0.3],[2025,12,"R","kurt",87.92,"ron",87.62,0.3],[2021,7,"R","jp",117.72,"dom",117.24,0.48],[2023,16,"C","sop",135.72,"rob",134.8,0.92],[2021,2,"R","sop",115.3,"rob",114.32,0.98],[2021,10,"R","sam",114.08,"rob",113.1,0.98]];
+const NAILBITERS = [[2024,3,"R","ron",152.58,"paul",152.54,0.04],[2025,17,"C","jp",101.3,"dom",101.14,0.16],[2025,2,"R","jp",124,"sam",123.78,0.22],[2022,17,"P","jp",129.52,"ron",129.26,0.26],[2021,10,"R","sop",98.14,"sebas",97.84,0.3],[2025,12,"R","kurt",87.92,"ron",87.62,0.3],[2021,7,"R","jp",117.72,"dom",117.24,0.48],[2026,13,"R","paul",101.72,"sebas",101.16,0.56],[2023,16,"C","sop",135.72,"rob",134.8,0.92],[2021,2,"R","sop",115.3,"rob",114.32,0.98]];
 
 /* 2026 weekly results: [week, points, opponent, opp points] */
 const W26 = {
-  sop:[[1,157.42,"dom",111.6],[2,103.02,"rob",77.5],[3,146,"sam",130.78],[4,109.14,"jp",156.72],[5,147.56,"sebas",130.8],[6,125.5,"paul",77.22],[7,120.04,"ron",134.22],[8,119.06,"jaxon",152.68],[9,113.36,"sebas",129.28],[10,119.82,"kurt",147.76],[11,120.08,"rob",108.02],[12,113.54,"sam",139.34]],
-  kurt:[[1,155.86,"paul",97.02],[2,103.64,"jp",152.62],[3,95.74,"ron",99.88],[4,115.7,"dom",100.08],[5,166.86,"jaxon",137.2],[6,103.78,"rob",137.54],[7,114.9,"sebas",116.18],[8,100.68,"sam",98.1],[9,139.26,"paul",104.68],[10,147.76,"sop",119.82],[11,141.36,"ron",133.68],[12,124.8,"dom",132.82]],
-  sam:[[1,100.9,"jp",129.96],[2,127.48,"sebas",90.1],[3,130.78,"sop",146],[4,97.82,"rob",102.96],[5,142.46,"paul",121.48],[6,127.06,"ron",104.74],[7,113.62,"jaxon",83.6],[8,98.1,"kurt",100.68],[9,125.18,"dom",116.48],[10,130.66,"jp",105.74],[11,124.6,"sebas",90.74],[12,139.34,"sop",113.54]],
-  paul:[[1,97.02,"kurt",155.86],[2,108.56,"ron",136.52],[3,108.72,"dom",113.78],[4,112.68,"jaxon",142.72],[5,121.48,"sam",142.46],[6,77.22,"sop",125.5],[7,94.28,"jp",130.52],[8,91.7,"rob",126.56],[9,104.68,"kurt",139.26],[10,90.82,"ron",82.7],[11,98.98,"dom",109.84],[12,107.52,"jaxon",148.24]],
-  rob:[[1,135,"sebas",154.16],[2,77.5,"sop",103.02],[3,138.54,"jaxon",122.6],[4,102.96,"sam",97.82],[5,119,"jp",146.9],[6,137.54,"kurt",103.78],[7,112.12,"dom",116.12],[8,126.56,"paul",91.7],[9,116.54,"jp",141.16],[10,134.8,"sebas",151],[11,108.02,"sop",120.08],[12,129,"ron",137.96]],
-  jaxon:[[1,141.56,"ron",112.56],[2,138.48,"dom",106.06],[3,122.6,"rob",138.54],[4,142.72,"paul",112.68],[5,137.2,"kurt",166.86],[6,126.08,"sebas",96.12],[7,83.6,"sam",113.62],[8,152.68,"sop",119.06],[9,163.22,"ron",82.76],[10,120.16,"dom",134.48],[11,122.4,"jp",108.76],[12,148.24,"paul",107.52]],
-  jp:[[1,129.96,"sam",100.9],[2,152.62,"kurt",103.64],[3,133.46,"sebas",116.64],[4,156.72,"sop",109.14],[5,146.9,"rob",119],[6,92.9,"dom",108.94],[7,130.52,"paul",94.28],[8,145.86,"ron",140.3],[9,141.16,"rob",116.54],[10,105.74,"sam",130.66],[11,108.76,"jaxon",122.4],[12,71.34,"sebas",128.8]],
-  dom:[[1,111.6,"sop",157.42],[2,106.06,"jaxon",138.48],[3,113.78,"paul",108.72],[4,100.08,"kurt",115.7],[5,117.12,"ron",94.26],[6,108.94,"jp",92.9],[7,116.12,"rob",112.12],[8,71.5,"sebas",153.48],[9,116.48,"sam",125.18],[10,134.48,"jaxon",120.16],[11,109.84,"paul",98.98],[12,132.82,"kurt",124.8]],
-  sebas:[[1,154.16,"rob",135],[2,90.1,"sam",127.48],[3,116.64,"jp",133.46],[4,123.92,"ron",137.48],[5,130.8,"sop",147.56],[6,96.12,"jaxon",126.08],[7,116.18,"kurt",114.9],[8,153.48,"dom",71.5],[9,129.28,"sop",113.36],[10,151,"rob",134.8],[11,90.74,"sam",124.6],[12,128.8,"jp",71.34]],
-  ron:[[1,112.56,"jaxon",141.56],[2,136.52,"paul",108.56],[3,99.88,"kurt",95.74],[4,137.48,"sebas",123.92],[5,94.26,"dom",117.12],[6,104.74,"sam",127.06],[7,134.22,"sop",120.04],[8,140.3,"jp",145.86],[9,82.76,"jaxon",163.22],[10,82.7,"paul",90.82],[11,133.68,"kurt",141.36],[12,137.96,"rob",129]]
+  sop:[[1,157.42,"dom",111.6],[2,103.02,"rob",77.5],[3,146,"sam",130.78],[4,109.14,"jp",156.72],[5,147.56,"sebas",130.8],[6,125.5,"paul",77.22],[7,120.04,"ron",134.22],[8,119.06,"jaxon",152.68],[9,113.36,"sebas",129.28],[10,119.82,"kurt",147.76],[11,120.08,"rob",108.02],[12,113.54,"sam",139.34],[13,97.68,"jp",134.18]],
+  kurt:[[1,155.86,"paul",97.02],[2,103.64,"jp",152.62],[3,95.74,"ron",99.88],[4,115.7,"dom",100.08],[5,166.86,"jaxon",137.2],[6,103.78,"rob",137.54],[7,114.9,"sebas",116.18],[8,100.68,"sam",98.1],[9,139.26,"paul",104.68],[10,147.76,"sop",119.82],[11,141.36,"ron",133.68],[12,124.8,"dom",132.82],[13,84.2,"jaxon",98.54]],
+  sam:[[1,100.9,"jp",129.96],[2,127.48,"sebas",90.1],[3,130.78,"sop",146],[4,97.82,"rob",102.96],[5,142.46,"paul",121.48],[6,127.06,"ron",104.74],[7,113.62,"jaxon",83.6],[8,98.1,"kurt",100.68],[9,125.18,"dom",116.48],[10,130.66,"jp",105.74],[11,124.6,"sebas",90.74],[12,139.34,"sop",113.54],[13,100.42,"rob",128.96]],
+  paul:[[1,97.02,"kurt",155.86],[2,108.56,"ron",136.52],[3,108.72,"dom",113.78],[4,112.68,"jaxon",142.72],[5,121.48,"sam",142.46],[6,77.22,"sop",125.5],[7,94.28,"jp",130.52],[8,91.7,"rob",126.56],[9,104.68,"kurt",139.26],[10,90.82,"ron",82.7],[11,98.98,"dom",109.84],[12,107.52,"jaxon",148.24],[13,101.72,"sebas",101.16]],
+  rob:[[1,135,"sebas",154.16],[2,77.5,"sop",103.02],[3,138.54,"jaxon",122.6],[4,102.96,"sam",97.82],[5,119,"jp",146.9],[6,137.54,"kurt",103.78],[7,112.12,"dom",116.12],[8,126.56,"paul",91.7],[9,116.54,"jp",141.16],[10,134.8,"sebas",151],[11,108.02,"sop",120.08],[12,129,"ron",137.96],[13,128.96,"sam",100.42]],
+  jaxon:[[1,141.56,"ron",112.56],[2,138.48,"dom",106.06],[3,122.6,"rob",138.54],[4,142.72,"paul",112.68],[5,137.2,"kurt",166.86],[6,126.08,"sebas",96.12],[7,83.6,"sam",113.62],[8,152.68,"sop",119.06],[9,163.22,"ron",82.76],[10,120.16,"dom",134.48],[11,122.4,"jp",108.76],[12,148.24,"paul",107.52],[13,98.54,"kurt",84.2]],
+  jp:[[1,129.96,"sam",100.9],[2,152.62,"kurt",103.64],[3,133.46,"sebas",116.64],[4,156.72,"sop",109.14],[5,146.9,"rob",119],[6,92.9,"dom",108.94],[7,130.52,"paul",94.28],[8,145.86,"ron",140.3],[9,141.16,"rob",116.54],[10,105.74,"sam",130.66],[11,108.76,"jaxon",122.4],[12,71.34,"sebas",128.8],[13,134.18,"sop",97.68]],
+  dom:[[1,111.6,"sop",157.42],[2,106.06,"jaxon",138.48],[3,113.78,"paul",108.72],[4,100.08,"kurt",115.7],[5,117.12,"ron",94.26],[6,108.94,"jp",92.9],[7,116.12,"rob",112.12],[8,71.5,"sebas",153.48],[9,116.48,"sam",125.18],[10,134.48,"jaxon",120.16],[11,109.84,"paul",98.98],[12,132.82,"kurt",124.8],[13,102.12,"ron",139.46]],
+  sebas:[[1,154.16,"rob",135],[2,90.1,"sam",127.48],[3,116.64,"jp",133.46],[4,123.92,"ron",137.48],[5,130.8,"sop",147.56],[6,96.12,"jaxon",126.08],[7,116.18,"kurt",114.9],[8,153.48,"dom",71.5],[9,129.28,"sop",113.36],[10,151,"rob",134.8],[11,90.74,"sam",124.6],[12,128.8,"jp",71.34],[13,101.16,"paul",101.72]],
+  ron:[[1,112.56,"jaxon",141.56],[2,136.52,"paul",108.56],[3,99.88,"kurt",95.74],[4,137.48,"sebas",123.92],[5,94.26,"dom",117.12],[6,104.74,"sam",127.06],[7,134.22,"sop",120.04],[8,140.3,"jp",145.86],[9,82.76,"jaxon",163.22],[10,82.7,"paul",90.82],[11,133.68,"kurt",141.36],[12,137.96,"rob",129],[13,139.46,"dom",102.12]]
 };
 /* Remaining 2026 schedule: [week, home, away] */
-const SCHEDULE_26 = [[13,"sebas","paul"],[13,"rob","sam"],[13,"dom","ron"],[13,"jp","sop"],[13,"kurt","jaxon"],[14,"dom","sop"],[14,"kurt","jp"],[14,"jaxon","rob"],[14,"ron","sebas"],[14,"paul","sam"]];
-const CURRENT_WEEK = 13;
+const SCHEDULE_26 = [[14,"dom","sop"],[14,"kurt","jp"],[14,"jaxon","rob"],[14,"ron","sebas"],[14,"paul","sam"]];
+const CURRENT_WEEK = 14;
 const TRADE_DEADLINE = "2026-11-18T12:00:00-05:00"; /* Wed Nov 18 at 12:00 PM ET, before Week 11 */
 const TRADE_DEADLINE_LABEL = "Wed, Nov 18 at noon";
 
@@ -92,7 +92,7 @@ const LAST_PLACE = [
 /* This season's last-place punishment, and the league rule */
 const PUNISHMENT_NOW = "24 Hour Bar Challenge";
 const SHAME_RULE = "Finish last, do the punishment. Skip it and you're kicked out of the league.";
-const WHALE = [[1,"paul",97.02],[2,"rob",77.5],[3,"kurt",95.74],[4,"sam",97.82],[5,"ron",84.32],[6,"ron",94.26],[7,"jaxon",83.6],[8,"dom",71.5],[9,"ron",82.76],[10,"ron",82.7],[11,"sebas",90.74],[12,"jp",71.34]];
+const WHALE = [[1,"paul",97.02],[2,"rob",77.5],[3,"kurt",95.74],[4,"sam",97.82],[5,"ron",84.32],[6,"ron",94.26],[7,"jaxon",83.6],[8,"dom",71.5],[9,"ron",82.76],[10,"ron",82.7],[11,"sebas",90.74],[12,"jp",71.34],[13,"kurt",84.2]];
 /* [player, odds, result] */
 const SIGNS = [
   { wk:4, tnf:["Roman Wilson",460,"hit"],      snf:["Darren Waller",270,"miss"],   mnf:["Devaughn Vele",230,"hit"] },
@@ -109,78 +109,77 @@ const TRENDS = [ { wk:9, tnf:["Bucky Irving",150,"hit"], mnf:["Dalton Kincaid",5
 /* ===== Headlines + weekly recaps. Rewritten every week by the Tuesday update. =====
    {sop} style tokens become manager links. Casual voice, no em dashes, facts only. */
 const HEADLINES = {
-  week: 13,
-  lead: { title: "Three teams at 8-4,", em: "and only two byes.",
-          text: "{jaxon} took over the 1 seed with 148.24, the top score of the week, and leads the league in points by 83.00. {jp} and {sam} are right there at 8-4 too, with two weeks left. Jaxon gets Kurt next, whose lineup averages 131.4 to Jaxon's 119.3. Sam has won four straight and has the best lineup average of the week at 135.5." },
+  week: 14,
+  lead: { title: "Week 14 is win and in,", em: "for four teams.",
+          text: "{sop} vs {dom} and {ron} vs {sebas} are play-in games. The winners make the playoffs, the losers don't, and points don't matter. Sop's lineup averages 124.1 to Dom's 118.3, and Sebas's averages 132.0 to Ron's 121.3. {jaxon} and {jp} have the byes locked up, and {sam} and {kurt} are in." },
   side: [
-    { t: "{jp} tries to stop the slide vs {sop}", s: "JP has lost three straight. Sop is 6-6 and holding the 6 seed, tied with Sebas. JP's lineup averages 124.7, Sop's is at 121.6." },
-    { t: "{sam} goes for five straight vs {rob}", s: "Sam has won four in a row and has the best lineup average of the week at 135.5. Rob has lost four straight and is two games out of 6th with two to play. His lineup averages 125.3." },
-    { t: "{dom} vs {ron}, the two lowest lineups of the week", s: "Dom has won three straight and is the 5 seed at 7-5. Ron is 5-7, one game out of 6th. Their lineups average 107.0 and 108.3." },
-    { t: "{sebas} gets {paul} with 6th on the line", s: "Sebas is 6-6 and tied with Sop for the last playoff spot. Paul is 1-11 and locked into the 10 seed. Sebas's lineup averages 133.8, Paul's is at 114.2." }
+    { t: "{jaxon} plays {rob} for the 1 seed", s: "Jaxon has the bye locked. Beat Rob and he's the 1 seed 97% of the time. Lose, and JP takes it with a win over Kurt. Jaxon's lineup averages 123.1, Rob's is at 114.8." },
+    { t: "{kurt} vs {jp} is all about seeding", s: "Both are in. A Kurt win makes him the 4 seed, or the 3 if Sam slips. A JP loss is Sam's only shot at a bye. JP's lineup averages 130.4 to Kurt's 125.1." },
+    { t: "{paul} wins one by 0.56", s: "101.72 to 101.16 over Sebas, the closest game of 2026 and the 8th closest in league history. Paul gets {sam} next." },
+    { t: "{ron} is one win away", s: "Justin Jefferson went for 40.9 and Ron put up 139.46, the top score of Week 13. Two straight wins have him at 6-7 and in a play-in with Sebas." }
   ]
 };
 /* ===== Playoff paths (Weeks 13-14). 3 million sims, tiebreaker = total points scored (ESPN setting).
    Rebuild or remove after each week; delete the whole object once seeds are set. Lines can be "text" or ["text", ["sub", "sub"]]. ===== */
 const SCENARIOS = {
-  asOf: "Before Week 13",
-  left: { sebas: ["paul", "ron"], rob: ["sam", "jaxon"], dom: ["ron", "sop"], jp: ["sop", "kurt"], kurt: ["jaxon", "jp"],
-          sop: ["jp", "dom"], paul: ["sebas", "sam"], sam: ["rob", "paul"], jaxon: ["kurt", "rob"], ron: ["dom", "sebas"] },
-  odds: [ ["jaxon", 100, 70], ["sam", 100, 61], ["jp", 100, 49], ["kurt", 95, 19], ["sebas", 81, 0], ["sop", 67, 0], ["dom", 54, 0], ["ron", 3, 0], ["rob", 0.1, 0], ["paul", 0, 0] ],
+  asOf: "Before Week 14",
+  left: { sebas: ["ron"], rob: ["jaxon"], dom: ["sop"], jp: ["kurt"], kurt: ["jp"],
+          sop: ["dom"], paul: ["sam"], sam: ["paul"], jaxon: ["rob"], ron: ["sebas"] },
+  odds: [ ["jaxon", 100, 100], ["jp", 100, 99.9], ["sam", 100, 0.1], ["kurt", 100, 0], ["sop", 64, 0], ["sebas", 59, 0], ["ron", 41, 0], ["dom", 36, 0], ["rob", 0, 0], ["paul", 0, 0] ],
   bye: [
-    { m: "jaxon", tag: "70% bye", lines: [
-      "Win both and the bye is locked.",
-      "Win one and he only misses if {sam} AND {jp} both win out. He has the most points, so he wins every tie at 9-5.",
-      "Lose both (3.5%) and he needs Sam to lose to {rob} AND {paul}, then win a points tiebreak." ] },
-    { m: "sam", tag: "61% bye", lines: [
-      "Win both (Rob, Paul) and it's 94%. He only misses if Jaxon or JP also goes 10-4, since Sam has the fewest points of the three (58 behind JP, 141 behind Jaxon).",
-      "Split and it drops to 30%. Best shot then is JP losing to {sop} AND Rob beating Jaxon (79%).",
-      "Lose both and there's no bye." ] },
-    { m: "jp", tag: "49% bye", lines: [
-      "Beat Sop and {kurt} and the bye is locked.",
-      "Split and he needs Sam to slip. If Rob beats Sam it's 97%. If Sam wins out it's 6 to 24%.",
-      "Lose both and there's no bye." ] },
-    { m: "kurt", tag: "19% bye", lines: [
-      ["Has to beat Jaxon AND JP. Even then he needs one of these:", ["Sam loses to Rob or Paul (92%)", "or Rob beats Jaxon in Week 14 (87%)"]],
-      "If he beats both but Sam and Jaxon win their other games, it's 4%." ] }
+    { m: "jaxon", tag: "Bye locked", lines: [
+      "The bye is his no matter what. He has 139.06 more points than Sam, so even a three-way tie at 9-5 doesn't touch him.",
+      "Beat {rob} and he's the 1 seed 97% of the time. JP would have to win and outscore him by 47.36 or more.",
+      "Lose and it drops to 42%. If JP beats {kurt}, JP is the 1 seed." ] },
+    { m: "jp", tag: "99.9% bye", lines: [
+      "Beat Kurt and the bye is locked. He also takes the 1 seed if Rob beats Jaxon.",
+      "Lose and he still keeps it unless Sam beats {paul} AND outscores him by 91.70 or more this week." ] },
+    { m: "sam", tag: "0.1% bye", lines: [
+      ["Needs all three:", ["Beat Paul", "Kurt beats JP", "Outscore JP by 91.70 or more this week"]],
+      "Otherwise he's the 3 seed with a win. Lose and he's the 3 or 4 seed, depending on points vs Kurt." ] }
   ],
   race: [
-    { m: "jaxon", tag: "Locked in", lines: [ "{jaxon}, {jp} and {sam} are basically in. They're playing for the bye." ] },
-    { m: "kurt", tag: "95%", lines: [
-      "One win clinches.",
-      "Lose both and he's still in 78% of the time, and 95% if {ron} beats {dom}.",
-      "Worst case: Dom beats Ron, {sop} beats JP and {sebas} wins out. Then it's 16% and comes down to points." ] },
-    { m: "sebas", tag: "81%", lines: [
-      "Beat {paul} AND Ron and he's in.",
-      ["Split and he's 7-7. The big helper is Ron beating Dom in Week 13 (92%).", ["If Dom beats Ron, he needs JP to beat Sop (56%).", "If Sop beats JP too, it's down to 14 to 18%."]],
-      "Lose both and he's out (1%)." ] },
-    { m: "sop", tag: "67%", lines: [
-      "Beat JP AND Dom and he's in.",
-      ["Lose to JP, beat Dom:", ["In if Ron beats Dom in Week 13.", "If Dom beats Ron, he needs Sebas to lose to Paul or Ron (74 to 83%). If Sebas wins out, it's 11%."]],
-      ["Beat JP, lose to Dom:", ["Needs Sebas to lose at least once (69 to 79%), then has to win a points tiebreak at 7-7.", "If Sebas loses both it's a lock. If Sebas wins out, it's 10%."]],
-      "Lose both: 2%. Even with Sebas losing both he only gets in 35% of the time." ] },
-    { m: "dom", tag: "54%", lines: [
-      "Beat Sop in Week 14 and he's in, no matter what.",
-      ["Beat Ron, lose to Sop and he's 8-6 with the fewest points of any contender:", ["In if JP beats Sop OR Paul beats Sebas.", "Only in trouble if Sop beats JP AND Sebas wins out (22%). Then he needs Kurt to lose both."]],
-      "Lose both and he's out." ] },
-    { m: "ron", tag: "3%", lines: [
-      "Has to beat Dom AND Sebas, plus Paul has to beat Sebas in Week 13.",
-      ["Then he needs Sop not to finish 7-7 and pass him on points:", ["If JP beats Sop, Ron is in.", "If Sop beats JP, Sop also has to beat Dom. If Sop beats JP and loses to Dom, Ron is out."]],
-      "Anything less and he's out." ] },
-    { m: "rob", tag: "0.1%", lines: [
-      ["Needs all of this:", ["Rob beats Sam AND Jaxon", "Sebas loses to Paul AND Ron", "Sop loses to JP AND Dom", "Dom beats Ron"]],
-      "Then Rob, Sop, Sebas and Ron are all 6-8 and it goes to points. Rob has to outscore Sop by 57+ and Sebas by 44+ over the two weeks, and stay ahead of Ron (Rob leads him by 40.5)." ] },
+    { m: "jaxon", title: "The top 4", lines: [ "{jaxon}, {jp}, {sam} and {kurt} are all in.", "Kurt is safe even at 7-7 because he has the most points of anyone who can finish 7-7.", "A Kurt win makes him the 4 seed, or the 3 seed if Sam loses to Paul. A Kurt loss means the 4, 5 or 6 seed." ] },
+    { m: "sop", tag: "64%", lines: [
+      "Beat {dom} and he's in. Lose and he's out.",
+      "At 7-7 he's the 4, 5 or 6 seed. He passes Kurt for the 4 seed if Kurt loses and Sop outscores him by more than 2.32." ] },
+    { m: "sebas", tag: "59%", lines: [
+      "Beat {ron} and he's in. Lose and he's out.",
+      "At 7-7 he's the 4, 5 or 6 seed, depending on points." ] },
+    { m: "ron", tag: "41%", lines: [
+      "Beat {sebas} and he's in. Lose and he's out.",
+      "At 7-7 he's almost always the 6 seed, since he trails Kurt, Sop and Sebas on points." ] },
+    { m: "dom", tag: "36%", lines: [
+      "Beat {sop} and he's in at 8-6, as the 4 or 5 seed.",
+      "Lose and he's out. He's 151.28 points behind Sop, so a 7-7 tie won't save him." ] },
+    { m: "rob", tag: "Eliminated", lines: [
+      "The best he can do is 6-8, and that's not enough.",
+      "Still has a say. Beating {jaxon} opens the 1 seed for JP.",
+      "He's most likely the 9 seed, which means Paul in Week 15. The loser of that one plays for last place." ] },
     { m: "paul", tag: "Eliminated", lines: [
-      "Still has a say. Beating Sebas in Week 13 helps Sop, Dom and Ron. And the 24 Hour Bar Challenge is waiting." ] }
+      "Locked into the 10 seed. He plays the 9 seed in Week 15, and the loser of that one goes to the last-place game. The 24 Hour Bar Challenge is waiting." ] }
   ],
   key: [
-    ["Wk 13", "dom", "ron", "A Ron win is huge for Sop, Sebas and Kurt."],
-    ["Wk 13", "kurt", "jaxon", "The bye race."],
-    ["Wk 14", "dom", "sop", "Dom wins, he's in. Sop wins, he's probably in."],
-    ["Wk 14", "kurt", "jp", "Could decide a bye."]
+    ["Wk 14", "dom", "sop", "Winner's in, loser's out."],
+    ["Wk 14", "ron", "sebas", "Same deal. Winner's in, loser's out."],
+    ["Wk 14", "jaxon", "rob", "A Rob upset opens the 1 seed for JP."],
+    ["Wk 14", "kurt", "jp", "Seeding. A JP loss is Sam's only shot at a bye."]
   ]
 };
 /* RECAPS[year][week] = [{ a, b, t: headline, x: write-up }]. a/b match the game's managers in any order. */
 const RECAPS = { 2026: {
+  13: [
+    { a: "paul", b: "sebas", t: "Paul wins by 0.56, Sebas had the fix on his bench",
+      x: "Khalil Shakir (20.0), Ladd McConkey (17.2) and J.J. McCarthy (14.02) got Paul to 101.72, his second win of the year, and he did it with Cameron Dicker's 15 on the bench. Sebas got 29.2 from Ja'Marr Chase and 21.16 from Caleb Williams, then started Chris Rodriguez Jr. (3.2) at RB over both guys he claimed Wednesday. Tyler Allgeier scored 21.8 and Samaje Perine 5.7, and either one wins it. It's the closest game of 2026 and the 8th closest in league history. Sebas falls to 6-7 and has to beat Ron to get in." },
+    { a: "rob", b: "sam", t: "Sam starts Dak's 7.82 with Purdy's 29.32 on the bench",
+      x: "Jahmyr Gibbs (23.5), Drake London (22.8), Thursday pickup Shedeur Sanders (21.86) and Isaiah Likely (18.7) gave Rob a 28.54 win. Sam got 30.7 from Carnell Tate at FLEX, but Dak Prescott scored 7.82 while Brock Purdy (29.32) and Bo Nix (22.42) sat. KC Concepcion also had 17.4 on the bench while Jameson Williams got 3.4. Start Purdy and Concepcion and Sam wins by 6.96. Sam's four-game streak is over, but he's 8-5 and in. Rob snaps a four-game skid and is eliminated anyway at 5-8." },
+    { a: "ron", b: "dom", t: "Jefferson goes for 40.9, Ron is one win from the playoffs",
+      x: "Justin Jefferson put up 40.9, Jordan Love added 23.76 and Tetairoa McMillan 22.4, and Ron's 139.46 was the top score of the week. Dom finally started C.J. Stroud over Trevor Lawrence, and Stroud got 11.82 (Lawrence had 10.56). Matthew Golden (25.6) and AJ Barner (16.6) were the bright spots, but nothing on the bench gets close to 37.34. Dom's three-game streak ends at 7-6. Ron has won two straight and is 6-7, so beating Sebas gets him in." },
+    { a: "jp", b: "sop", t: "Sop claims Darnold, starts Darnold, gets 6.28",
+      x: "Saquon Barkley (23.8), Josh Allen (21.68), CeeDee Lamb (20.9) and Christian Watson (20.3) carried JP to 134.18, and he won by 36.5 with Rome Odunze's 29.9 on the bench. Sop claimed Sam Darnold on Wednesday and started him over Kirk Cousins. Darnold scored 6.28, Cousins scored 21.68. Even with Cousins, Sop loses by 21.1. Zach Charbonnet (26.5) and Christian McCaffrey (24.8) did their part, Chris Olave gave him 1.9. JP's three-game skid is over and the bye is basically his. Sop is 6-7, holds the 6 seed on points, and gets Dom in a win-and-in." },
+    { a: "jaxon", b: "kurt", t: "Kurt benches Keenan Allen's 22.9 and loses by 14.34",
+      x: "Kenneth Walker III (19.0), DeVonta Smith (16.0) and George Kittle (14.8) got Jaxon to 98.54, and Sunday pickup Devin Singletary added 11.2. Kurt scored 84.2, the low of the week. Jayden Daniels gave him 0.4 at QB with Patrick Mahomes (13.2) on the bench, and Keenan Allen scored 22.9 on the bench while DJ Moore got 7.5. The Allen swap alone wins it by 1.06. Jaxon has won three straight and locked up a bye at 9-4. Kurt has lost two straight but is in the playoffs, and the whale parlay is his." }
+  ],
   12: [
     { a: "ron", b: "rob", t: "Rob's best lineup was 184.76. He scored 129.",
       x: "Javonte Williams went for 33.3 and the Commanders D/ST added 20, the same defense Ron dropped Thursday and claimed back off waivers Saturday. Rob got 48.2 from Jahmyr Gibbs and 29.2 from D'Andre Swift, then benched Jalen Coker's 28.2 (Jordyn Tyson started and got 6.8), T.J. Hockenson's 18.3 (Isaiah Likely got 4.0) and Drake London's 16.8 (Rashee Rice got 3.9 at FLEX). Any one of those swaps wins it. His best lineup was 184.76, which would have been the top score of the season. Ron snaps his four-game skid at 5-7, one game out of 6th. Rob has lost four straight and is 4-8." },
@@ -245,16 +244,16 @@ const RECAPS = { 2026: {
 
 /* Power ranking blurbs, 2026 */
 const BLURBS = {
-  jaxon: "8-4, the 1 seed, and the most points in the league by 83.00. DeVonta Smith dropped 43.0 at FLEX.",
-  jp: "Three straight losses, and the 71.34 was the lowest score in the league this season. Still 8-4, but down to the 2 seed.",
-  sam: "Four straight wins, 8-4, 3 seed. Benched 42.0 from Rhamondre and won by 25.8 anyway.",
-  kurt: "Win streak over at four. Had 28.5 from Corum on the bench in an 8.02 loss. 7-5, 4 seed.",
-  dom: "Three straight wins and the 5 seed at 7-5. Still benching Stroud for Lawrence, and this week it cost him nothing.",
-  sop: "6-6 and holding the 6 seed, tied with Sebas. Kirk Cousins gave him 9.24 at QB in a 25.8 loss.",
-  sebas: "Beat JP by 57.46 with 2.5 from Ja'Marr Chase. 6-6 and tied with Sop for the last playoff spot.",
-  ron: "Skid over. Dropped the Commanders D/ST, claimed them back, and they scored 20. 5-7, one game out.",
-  rob: "Benched 28.2 from Coker, 18.3 from Hockenson and 16.8 from London in an 8.96 loss. Four straight losses, 4-8.",
-  paul: "1-11 and locked into the 10 seed. Hubbard went for 44.0 and Bowers went for zero again."
+  jaxon: "Three straight wins, 9-4, and the bye is locked. Beat Rob and he's almost surely the 1 seed.",
+  jp: "Skid over at three. 9-4 with the bye all but locked (99.9%). Won by 36.5 with Odunze's 29.9 on the bench.",
+  sam: "Four-game streak over. Started Dak (7.82) with Purdy's 29.32 on the bench. Still 8-5 and in.",
+  kurt: "Two straight losses and the low score of Week 13. In anyway, since he has the most points of anyone who can finish 7-7.",
+  dom: "Streak over at three. Finally started Stroud over Lawrence and got 11.82. 7-6, and beating Sop gets him in.",
+  sop: "Claimed Darnold, started Darnold, got 6.28 with Cousins' 21.68 on the bench. 6-7, but beat Dom and he's in.",
+  sebas: "Lost by 0.56 with Allgeier and Perine, both claimed Wednesday, on the bench. Beat Ron and he's in.",
+  ron: "Two straight wins and the top score of Week 13. Beat Sebas and he's in.",
+  rob: "Won one and got eliminated anyway. He can still take the 1 seed away from Jaxon.",
+  paul: "Second win of the year, by 0.56. Locked into the 10 seed and the Week 15 game that decides who plays for last."
 };
 
 /* Playoffs: 6 teams. Week 15 quarterfinals (3v6, 4v5), seeds 1 and 2 on bye.

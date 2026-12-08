@@ -1,4 +1,4 @@
-/* 2026 league transactions from ESPN's activity feed (adds, drops, waiver claims, trades), pulled Dec 1 2026.
+/* 2026 league transactions from ESPN's activity feed (adds, drops, waiver claims, trades), pulled Dec 8 2026.
    Format per line: date|kind|manager|addName|addPos|dropName|dropPos   kind: F free agent, W waiver claim, D drop only
    Trades: date|T|from>to>Player|POS~from>to>Player|POS... */
 const TX_RAW = `2026-08-10|F|sop|Jaguars D/ST|DST|Browns D/ST|DST
@@ -182,7 +182,25 @@ const TX_RAW = `2026-08-10|F|sop|Jaguars D/ST|DST|Browns D/ST|DST
 2026-11-26|F|paul|J.J. McCarthy|QB|Aaron Rodgers|QB
 2026-11-26|F|ron|Brenton Strange|TE|Commanders D/ST|DST
 2026-11-26|F|sop|Kaelon Black|RB|Woody Marks|RB
-2026-11-28|W|ron|Commanders D/ST|DST|Ravens D/ST|DST`;
+2026-11-28|W|ron|Commanders D/ST|DST|Ravens D/ST|DST
+2026-12-02|W|sebas|Joe Milton III|QB|Drew Lock|QB
+2026-12-02|W|sop|Malachi Fields|WR|Antonio Williams|WR
+2026-12-02|W|dom|Bills D/ST|DST|Cowboys D/ST|DST
+2026-12-02|W|sebas|Tyler Allgeier|RB|Corey Kiner|RB
+2026-12-02|W|sop|Sam Darnold|QB|Tyler Shough|QB
+2026-12-02|W|dom|Drew Stevens|K|Jake Bates|K
+2026-12-02|W|sebas|Samaje Perine|RB|Malik Washington|WR
+2026-12-02|F|sop|Joey Slye|K|Spencer Shrader|K
+2026-12-02|F|sop|Bengals D/ST|DST|Texans D/ST|DST
+2026-12-02|F|dom|AJ Barner|TE|Pat Freiermuth|TE
+2026-12-02|F|dom|Jordan Mason|RB|Josh Downs|WR
+2026-12-03|F|sam|Packers D/ST|DST|Vikings D/ST|DST
+2026-12-03|D|kurt||Alec Pierce|WR
+2026-12-03|F|kurt|Mike Gesicki|TE|Juwan Johnson|TE
+2026-12-03|F|rob|Shedeur Sanders|QB|Deshaun Watson|QB
+2026-12-03|F|sop|Jake Elliott|K|Joey Slye|K
+2026-12-04|F|sop|Josh Cameron|WR|Kaelon Black|RB
+2026-12-06|F|jaxon|Devin Singletary|RB|Will Shipley|RB`;
 const TX = TX_RAW.split("\n").map((l) => {
   const f = l.split("|"), date = f[0], kind = f[1];
   if (kind === "T") {
