@@ -583,7 +583,7 @@ nav.tabs a .caret { font-size: 11px; margin-left: 4px; opacity: 0.6; }
         </div>
         <div class="card" id="home-recaps"></div>
         <div class="card">
-          <div class="card-head"><h3 id="mu-title">Week 14 Matchups</h3><span class="muted" style="font-size:14px">Tap a game for lineups</span></div>
+          <div class="card-head"><h3 id="mu-title">Week 15 Matchups</h3><span class="muted" style="font-size:14px">Tap a game for lineups</span></div>
           <div class="matchups" id="matchups"></div>
         </div>
         <div class="card">
@@ -654,7 +654,7 @@ nav.tabs a .caret { font-size: 11px; margin-left: 4px; opacity: 0.6; }
   <!-- ROSTERS -->
   <section class="view" id="view-rosters">
     <h2 class="page-title">Rosters</h2>
-    <p class="page-sub">Every team's roster. 2026 is the current lineup for Week 14. Past seasons show the roster each team finished the year with.</p>
+    <p class="page-sub">Every team's roster. 2026 is the current lineup for Week 15. Past seasons show the roster each team finished the year with.</p>
     <div class="team-strip" id="team-strip" role="group" aria-label="Pick a team"></div>
     <div class="card roster-hero" id="roster-hero"></div>
     <div class="roster-grid">
@@ -788,7 +788,7 @@ nav.tabs a .caret { font-size: 11px; margin-left: 4px; opacity: 0.6; }
   </section>
 </main>
 
-<footer><div class="wrap">Woo Fantasy League. Scores and standings from the league's ESPN page through Week 13 of 2026. Titles, punishments, and side bets from the league history doc.</div></footer>
+<footer><div class="wrap">Woo Fantasy League. Scores and standings from the league's ESPN page through Week 14 of 2026. Titles, punishments, and side bets from the league history doc.</div></footer>
 
 <script>
 /* Display preferences, remembered in this browser only */
@@ -918,7 +918,7 @@ function drawTimeline(sel, keySel) {
     h += `<div class="${cls.join(" ")}" title="${title}">${label}</div>`;
   }
   $(sel).innerHTML = h;
-  $(keySel).innerHTML = `<span>Weeks 1&ndash;14: <b>Regular season</b></span><span>Week 15: <b>Quarterfinals</b></span><span>Week 16: <b>Semifinals</b></span><span>Week 17: <b>Championship</b></span><span>Now: <b>Week ${CURRENT_WEEK}</b>, ${14 - CURRENT_WEEK + 1} regular season weeks left</span><span>Trade deadline: <b>${TRADE_DEADLINE_LABEL}</b> (${deadlineTxt().short === "Passed" ? "passed" : deadlineTxt().short + " left"})</span>`;
+  $(keySel).innerHTML = `<span>Weeks 1&ndash;14: <b>Regular season</b></span><span>Week 15: <b>Quarterfinals</b></span><span>Week 16: <b>Semifinals</b></span><span>Week 17: <b>Championship</b></span><span>Now: <b>Week ${CURRENT_WEEK}</b>, ${CURRENT_WEEK <= 14 ? `${14 - CURRENT_WEEK + 1} regular season weeks left` : "playoffs"}</span><span>Trade deadline: <b>${TRADE_DEADLINE_LABEL}</b> (${deadlineTxt().short === "Passed" ? "passed" : deadlineTxt().short + " left"})</span>`;
 }
 
 /* ===================== playoffs ===================== */
@@ -1033,7 +1033,7 @@ function renderPaths() {
 }
 function renderPlayoffs() {
   drawTimeline("#po-timeline", "#po-key");
-  $("#po-years").innerHTML = [CUR, ...[...YEARS_DONE].reverse()].map((y) => `<button type="button" class="btn" id="poy-${y}" data-y="${y}">${y === CUR ? "2026 (if it ended today)" : y}</button>`).join("");
+  $("#po-years").innerHTML = [CUR, ...[...YEARS_DONE].reverse()].map((y) => `<button type="button" class="btn" id="poy-${y}" data-y="${y}">${y === CUR ? (CURRENT_WEEK > 14 ? "2026" : "2026 (if it ended today)") : y}</button>`).join("");
   $("#po-years").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { poYear = +b.dataset.y; drawBracket(); } });
   drawBracket();
   const rows = [...STANDINGS[CUR]].sort((a, b) => a[6] - b[6]); const six = rows[5];
@@ -1063,7 +1063,7 @@ function deadlineTxt() {
   SCHEDULE_26.filter((g) => g[0] === CURRENT_WEEK).forEach((g) => items.push(`<span class="crawl-item"><i>WK ${CURRENT_WEEK}</i>${esc(N(g[1]))} (${team26(g[1])[2]}-${team26(g[1])[3]}) vs ${esc(N(g[2]))} (${team26(g[2])[2]}-${team26(g[2])[3]})</span>`));
   if (HEADLINES.kicker) items.unshift(`<span class="crawl-item"><i>BREAKING</i>${esc(HEADLINES.lead.title.replace(/\{(\w+)\}/g, (_, m) => N(m)))} ${esc(HEADLINES.lead.em)}</span>`);
   items.push(`<span class="crawl-item"><i>TRADE DEADLINE</i>${deadlineTxt().long}</span>`);
-  items.push(`<span class="crawl-item"><i>ROAD TO SUPER BOWL VI</i>${14 - CURRENT_WEEK + 1} regular season weeks left. Top 6 make it, Super Bowl VI is Week 17</span>`);
+  items.push(`<span class="crawl-item"><i>ROAD TO SUPER BOWL VI</i>${CURRENT_WEEK <= 14 ? `${14 - CURRENT_WEEK + 1} regular season weeks left. Top 6 make it, Super Bowl VI is Week 17` : CURRENT_WEEK === 15 ? "Quarterfinals this week, seeds 1 and 2 on bye. Super Bowl VI is Week 17" : CURRENT_WEEK === 16 ? "Semifinals this week. Super Bowl VI is Week 17" : "Super Bowl VI is this week"}</span>`);
   const t = signsTally();
   items.push(`<span class="crawl-item"><i>THE SIGNS</i><b>${t.w}-${t.l}</b>, ${t.units >= 0 ? "+" : ""}${t.units.toFixed(2)} units on the year</span>`);
   items.push(`<span class="crawl-item"><i>WHALE</i>${esc(N(WHALE[WHALE.length - 1][1]))} placing it after a ${f2(WHALE[WHALE.length - 1][2])}</span>`);
