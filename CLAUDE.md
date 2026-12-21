@@ -48,6 +48,8 @@ A week counts as final only when every matchup in it has a winner set (not "UNDE
      with `lineupSlotId` (0 QB, 2 RB, 4 WR, 6 TE, 23 FLEX, 16 D/ST, 17 K, 20 bench, 21 IR) and `playerPoolEntry.appliedStatTotal`.
    - `RECAPS[2026][N]`: one entry per game `{ a, b, t, x }`. `t` is a punchy headline, `x` is 3 to 5 sentences: who carried the
      winner, any bench mistake that would have flipped the result (check bench vs starter at an eligible slot against the margin),
+     but before calling it a mistake, check that it was a fair call: if the starter got hurt mid-game, or the bench player's game was over
+     before the starter's even started, say it was bad luck, not a bad decision (check the game recap or injury news on a sports site),
      zeros or duds, and what it means for each team's record/standings/streak. If the game was boring, talk about the state of each team instead.
    - `HEADLINES`: set `week` to the new CURRENT_WEEK, write a new lead story (`title` + gold `em` ending + `text`) about the
      biggest storyline, and 4 `side` items ("Around the league"). Use `{managerKey}` tokens for links.
