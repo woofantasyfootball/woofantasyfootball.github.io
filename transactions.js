@@ -1,4 +1,4 @@
-/* 2026 league transactions from ESPN's activity feed (adds, drops, waiver claims, trades), pulled Dec 15 2026.
+/* 2026 league transactions from ESPN's activity feed (adds, drops, waiver claims, trades), pulled Dec 21 2026.
    Format per line: date|kind|manager|addName|addPos|dropName|dropPos   kind: F free agent, W waiver claim, D drop only
    Trades: date|T|from>to>Player|POS~from>to>Player|POS... */
 const TX_RAW = `2026-08-10|F|sop|Jaguars D/ST|DST|Browns D/ST|DST
@@ -220,7 +220,14 @@ const TX_RAW = `2026-08-10|F|sop|Jaguars D/ST|DST|Browns D/ST|DST
 2026-12-11|F|sop|Dylan Sampson|RB|Chig Okonkwo|TE
 2026-12-11|F|sebas|Justice Hill|RB|Tyler Allgeier|RB
 2026-12-13|F|ron|Eagles D/ST|DST|Commanders D/ST|DST
-2026-12-13|F|ron|Marvin Harrison Jr.|WR|Courtland Sutton|WR`;
+2026-12-13|F|ron|Marvin Harrison Jr.|WR|Courtland Sutton|WR
+2026-12-16|W|sebas|Sean Tucker|RB|Chris Rodriguez Jr.|RB
+2026-12-16|W|sop|Pat Bryant|WR|Malachi Fields|WR
+2026-12-16|W|jp|49ers D/ST|DST|Rams D/ST|DST
+2026-12-16|F|sop|Chiefs D/ST|DST|Kirk Cousins|QB
+2026-12-16|F|kurt|Cade Otton|TE|Mike Gesicki|TE
+2026-12-17|F|dom|Packers D/ST|DST|Panthers D/ST|DST
+2026-12-19|F|jp|Buccaneers D/ST|DST|Isiah Pacheco|RB`;
 const TX = TX_RAW.split("\n").map((l) => {
   const f = l.split("|"), date = f[0], kind = f[1];
   if (kind === "T") {
