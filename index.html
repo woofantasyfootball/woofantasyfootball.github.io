@@ -923,6 +923,11 @@ function drawTimeline(sel, keySel) {
 
 /* ===================== playoffs ===================== */
 let poYear = CUR;
+function liveGame(a, b) {
+  if (typeof LIVE_26 === "undefined" || !LIVE_26 || LIVE_26.week !== CURRENT_WEEK) return null;
+  return LIVE_26.games.find((g) => (g[0] === a && g[2] === b) || (g[0] === b && g[2] === a)) || null;
+}
+const livePts = (g, m) => (g[0] === m ? g[1] : g[3]);
 function seedsFor(y) {
   if (y === CUR) return [...STANDINGS[CUR]].sort((a, b) => a[6] - b[6]).slice(0, 6).map((r) => r[0]);
   return PLAYOFF_SEEDS[y];
@@ -949,7 +954,9 @@ function drawBracket() {
   const find = (wk, m) => G.find((g) => g[0] === wk && (g[1] === m || g[3] === m));
   const winner = (g) => (g ? (g[2] > g[4] ? g[1] : g[3]) : null);
   const [s1, s2, s3, s4, s5, s6] = seeds;
-  const qA = find(15, s4), qB = find(15, s3);
+  const lv = (a, b) => { const g = live && CURRENT_WEEK === 15 ? liveGame(a, b) : null; return g ? [15, a, livePts(g, a), b, livePts(g, b)] : null; };
+  const qA = live ? lv(s4, s5) : find(15, s4), qB = live ? lv(s3, s6) : find(15, s3);
+  const liveTag = qA || qB ? ` &middot; <span style="color:var(--miss)">Live</span>` : "";
   const wA = winner(qA), wB = winner(qB);
   const sA = live ? null : find(16, s1), sB = live ? null : find(16, s2);
   const fin = live ? null : G.find((g) => g[0] === 17);
@@ -957,9 +964,10 @@ function drawBracket() {
   const byeBox = (m) => `<div class="bm bye"><div class="bm-tag">Bye week</div>${bmRow(y, m, seeds.indexOf(m) + 1, null, "")}</div>`;
   $("#bracket").innerHTML = `
     <div class="round"><div class="round-head">Week 15<span>Quarterfinals</span></div><div class="round-body">
+      ${live && (qA || qB) ? `<div class="muted" style="font-size:14px">${esc(LIVE_26.note)}</div>` : ""}
       ${byeBox(s1)}
-      ${bmGame(y, "4 vs 5", s4, s5, seeds, qA)}
-      ${bmGame(y, "3 vs 6", s3, s6, seeds, qB)}
+      ${bmGame(y, "4 vs 5" + (live ? liveTag : ""), s4, s5, seeds, qA)}
+      ${bmGame(y, "3 vs 6" + (live ? liveTag : ""), s3, s6, seeds, qB)}
       ${byeBox(s2)}
     </div></div>
     <div class="round"><div class="round-head">Week 16<span>Semifinals</span></div><div class="round-body">
@@ -990,15 +998,17 @@ function drawConsolation() {
     else rows = (seeds10.includes(a) ? row(a, null, "") : row(null, null, a)) + (seeds10.includes(b) ? row(b, null, "") : row(null, null, b));
     return `<div class="bm ${cls || ""}"><div class="bm-tag">${tag}</div>${rows}</div>`;
   };
-  const g1 = find(15, "r1", s7), g2 = find(15, "r1", s9);
+  const lvc = (a, b) => { const g = live && CURRENT_WEEK === 15 ? liveGame(a, b) : null; return g ? [15, "r1", a, livePts(g, a), b, livePts(g, b)] : null; };
+  const g1 = live ? lvc(s7, s8) : find(15, "r1", s7), g2 = live ? lvc(s9, s10) : find(15, "r1", s9);
+  const cTag = live && (g1 || g2) ? ` &middot; <span style="color:var(--miss)">Live</span>` : "";
   const w = (g) => (g[3] > g[5] ? g[2] : g[4]), l = (g) => (g[3] > g[5] ? g[4] : g[2]);
   const g7 = live ? null : G.find((g) => g[1] === "7th"), gl = live ? null : G.find((g) => g[1] === "last");
   const lastLoser = gl ? l(gl) : null;
   const pun = live ? PUNISHMENT_NOW : (LAST_PLACE.find((x) => x.year === y) || {}).punishment;
   $("#consol").innerHTML = `
     <div class="round"><div class="round-head">Week 15<span>Consolation round</span></div><div class="round-body">
-      ${game("7 vs 8", s7, s8, g1)}
-      ${game("9 vs 10", s9, s10, g2)}
+      ${game("7 vs 8" + cTag, s7, s8, g1)}
+      ${game("9 vs 10" + cTag, s9, s10, g2)}
     </div></div>
     <div class="round"><div class="round-head">Week 16<span>Placement games</span></div><div class="round-body">
       ${live ? game("7th place game", "Winner of 7 vs 8", "Winner of 9 vs 10", null) : game("7th place game", w(g1), w(g2), g7)}
@@ -1060,7 +1070,7 @@ function deadlineTxt() {
   ORDER.forEach((m) => { const g = W26[m][lastWk - 1]; const k = [m, g[2]].sort().join("-"); if (seen.has(k)) return; seen.add(k);
     const [w, wp, l, lp] = g[1] > g[3] ? [m, g[1], g[2], g[3]] : [g[2], g[3], m, g[1]];
     items.push(`<span class="crawl-item"><i>WK ${lastWk} FINAL</i><b>${esc(team26(w)[1].trim())} ${f2(wp)}</b>, ${esc(team26(l)[1].trim())} ${f2(lp)}</span>`); });
-  SCHEDULE_26.filter((g) => g[0] === CURRENT_WEEK).forEach((g) => items.push(`<span class="crawl-item"><i>WK ${CURRENT_WEEK}</i>${esc(N(g[1]))} (${team26(g[1])[2]}-${team26(g[1])[3]}) vs ${esc(N(g[2]))} (${team26(g[2])[2]}-${team26(g[2])[3]})</span>`));
+  SCHEDULE_26.filter((g) => g[0] === CURRENT_WEEK).forEach((g) => { const lg = liveGame(g[1], g[2]); if (lg) { items.push(`<span class="crawl-item"><i>WK ${CURRENT_WEEK} LIVE</i>${esc(N(g[1]))} ${f2(livePts(lg, g[1]))}, ${esc(N(g[2]))} ${f2(livePts(lg, g[2]))}</span>`); return; } items.push(`<span class="crawl-item"><i>WK ${CURRENT_WEEK}</i>${esc(N(g[1]))} (${team26(g[1])[2]}-${team26(g[1])[3]}) vs ${esc(N(g[2]))} (${team26(g[2])[2]}-${team26(g[2])[3]})</span>`); });
   if (HEADLINES.kicker) items.unshift(`<span class="crawl-item"><i>BREAKING</i>${esc(HEADLINES.lead.title.replace(/\{(\w+)\}/g, (_, m) => N(m)))} ${esc(HEADLINES.lead.em)}</span>`);
   items.push(`<span class="crawl-item"><i>TRADE DEADLINE</i>${deadlineTxt().long}</span>`);
   items.push(`<span class="crawl-item"><i>ROAD TO SUPER BOWL VI</i>${CURRENT_WEEK <= 14 ? `${14 - CURRENT_WEEK + 1} regular season weeks left. Top 6 make it, Super Bowl VI is Week 17` : CURRENT_WEEK === 15 ? "Quarterfinals this week, seeds 1 and 2 on bye. Super Bowl VI is Week 17" : CURRENT_WEEK === 16 ? "Semifinals this week. Super Bowl VI is Week 17" : "Super Bowl VI is this week"}</span>`);
@@ -1099,7 +1109,13 @@ function renderHome() {
   $("#mu-title").textContent = `Week ${CURRENT_WEEK} Matchups`;
   $("#matchups").innerHTML = SCHEDULE_26.filter((g) => g[0] === CURRENT_WEEK).map(([, a, b]) => {
     const p = lineupProb(a, b), ra = team26(a), rb = team26(b), h = h2h(a, b);
-    const fav = p >= 0.5 ? a : b, favP = Math.max(p, 1 - p);
+    const fav = p >= 0.5 ? a : b, favP = Math.max(p, 1 - p), lg = liveGame(a, b);
+    if (lg) { const pa = livePts(lg, a), pb = livePts(lg, b), ld = pa >= pb ? a : b;
+      return `<div class="mu mu-link" role="link" tabindex="0" data-href="#vs-${a}-${b}" aria-label="Open the ${esc(N(a))} vs ${esc(N(b))} matchup">
+      <div class="mu-side"><div><span class="nm">${esc(ra[1].trim())}</span><span class="sub">${ml(a)} &middot; ${ra[2]}-${ra[3]}</span></div><span class="rec">${pa >= pb ? `<b>${f2(pa)}</b>` : f2(pa)}</span></div>
+      <div class="mu-side"><div><span class="nm">${esc(rb[1].trim())}</span><span class="sub">${ml(b)} &middot; ${rb[2]}-${rb[3]}</span></div><span class="rec">${pb > pa ? `<b>${f2(pb)}</b>` : f2(pb)}</span></div>
+      <div class="mu-foot"><span><b>${esc(N(ld))}</b> by ${f2(Math.abs(pa - pb))}</span><span class="mu-go">${esc(LIVE_26.note.split(".")[0])}</span></div>
+    </div>`; }
     return `<div class="mu mu-link" role="link" tabindex="0" data-href="#vs-${a}-${b}" aria-label="Open the ${esc(N(a))} vs ${esc(N(b))} matchup">
       <div class="mu-side"><div><span class="nm">${esc(ra[1].trim())}</span><span class="sub">${ml(a)} &middot; avg ${f1(S26[a].avg)}</span></div><span class="rec">${ra[2]}-${ra[3]}</span></div>
       <div class="mu-side"><div><span class="nm">${esc(rb[1].trim())}</span><span class="sub">${ml(b)} &middot; avg ${f1(S26[b].avg)}</span></div><span class="rec">${rb[2]}-${rb[3]}</span></div>

@@ -1,4 +1,4 @@
-/* ===== Woo Fantasy League data. ESPN league 848216391, pulled Dec 15 2026, plus the league history doc. ===== */
+/* ===== Woo Fantasy League data. ESPN league 848216391, pulled Dec 21 2026, plus the league history doc. ===== */
 const MANAGERS = {
   sop:   { name: "Sop",   full: "Michael Sopko",      aka: "" ,   div: "East" },
   kurt:  { name: "Kurt",  full: "Kurt Sommerfeld",    aka: "",    div: "West" },
@@ -69,6 +69,10 @@ const W26 = {
 /* Remaining 2026 schedule: [week, home, away] */
 const SCHEDULE_26 = [[15,"jp","sebas"],[15,"kurt","sop"],[15,"dom","rob"],[15,"ron","paul"]];
 const CURRENT_WEEK = 15;
+/* Live scores for the week in progress: [managerA, ptsA, managerB, ptsB]. Cleared once the week is final
+   and the results go into GAMES / BRACKETS / CONSOLATION. note shows under the scores. */
+const LIVE_26 = { week: 15, note: "All starters done. Final after Monday night",
+  games: [["kurt",127.98,"sop",129.96],["jp",112.94,"sebas",134.04],["dom",79.4,"rob",121.7],["ron",147.56,"paul",110.82]] };
 const TRADE_DEADLINE = "2026-11-18T12:00:00-05:00"; /* Wed Nov 18 at 12:00 PM ET, before Week 11 */
 const TRADE_DEADLINE_LABEL = "Wed, Nov 18 at noon";
 
@@ -110,13 +114,13 @@ const TRENDS = [ { wk:9, tnf:["Bucky Irving",150,"hit"], mnf:["Dalton Kincaid",5
    {sop} style tokens become manager links. Casual voice, no em dashes, facts only. */
 const HEADLINES = {
   week: 15,
-  lead: { title: "{sam} drops 192.48,", em: "and steals the bye.",
-          text: "Sam needed three things: beat Paul, have JP lose, and outscore JP by 91.70. Kurt beat JP, and Sam beat JP's 96.14 by 96.34 to finish 4.64 points ahead of him for the 2 seed. It's the 3rd highest score in league history. {jaxon} keeps the 1 seed by 11.76 points, and both get Week 15 off. {jp} drops to the 3 seed and gets Sebas in the quarterfinals." },
+  lead: { title: "{sop} survives by 1.98,", em: "and Kurt's bench did it.",
+          text: "The defending champ got 28.2 from Christian McCaffrey and held off {kurt} 129.96 to 127.98. Kurt started Amon-Ra St. Brown (6.4) with Stefon Diggs (12.4) on his bench, and that one swap wins it. Every starter has played, so it's locked unless the stats change before it goes final after Monday night. Sop gets {jaxon} in the semis, and {sebas} gets {sam}." },
   side: [
-    { t: "{sop} and {sebas} win their way in", s: "Sop beat Dom 140.30 to 123.96 for the 5 seed. Sebas beat Ron 127.28 to 101.34 for the 6. Sebas was 1-5 in October and went 6-2 the rest of the way." },
-    { t: "{kurt} vs {sop} in the 4 vs 5", s: "Kurt just knocked JP out of the bye. Sop is the defending champ. Sop's lineup averages 130.0, Kurt's is at 128.6. The winner gets Jaxon in the semis." },
-    { t: "{jp} vs {sebas} in the 3 vs 6", s: "JP lost 4 of his last 5 and has CeeDee Lamb questionable. His lineup averages 121.2, Sebas's is at 131.9. The winner gets Sam." },
-    { t: "Lose and play for last", s: "{dom} vs {rob} and {ron} vs {paul} start the consolation bracket. Both losers meet in Week 16, and the loser of that one does the 24 Hour Bar Challenge." }
+    { t: "{sebas} sends the 3 seed home", s: "Caleb Williams matched Josh Allen's 32.54 and Ja'Marr Chase added 27.1 in a 134.04 to 112.94 win. {jp} started CeeDee Lamb (4.1) with Jordan Addison (23.6) on the bench. Swap those plus Saquon for Jaylen Warren and JP moves on. He lost 5 of his last 6." },
+    { t: "{ron} drops the week's high", s: "147.56 behind Tetairoa McMillan's 34.1. He started Fernando Mendoza (27.96) over Jordan Love (27.3) and got it right this time. {paul} loses by 36.74 and heads to the last-place game." },
+    { t: "{rob} rolls {dom}", s: "121.70 to 79.40 with Jahmyr Gibbs at 30.2 and Drake London at zero. Bryce Young scored 30.5 on his bench, his second straight week over 28 sitting down. Rob plays Ron for 7th." },
+    { t: "The last-place game is set", s: "{dom} vs {paul} in Week 16. Dom missed the playoffs on points at 7-7, Paul is 2-12. Loser does the 24 Hour Bar Challenge." }
   ]
 };
 /* RECAPS[year][week] = [{ a, b, t: headline, x: write-up }]. a/b match the game's managers in any order. */

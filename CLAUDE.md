@@ -26,6 +26,7 @@ A week counts as final only when every matchup in it has a winner set (not "UNDE
    - `W26[m]`: append `[week, pts, opp, oppPts]`.
    - `SCHEDULE_26`: drop the finished week's rows.
    - `CURRENT_WEEK`: the new week number (the week now in progress).
+   - `LIVE_26`: optional live scores for a week in progress (shows on matchup cards, bracket, ticker). Set it to `null` once that week is final.
    - `H2H`, `PLAYOFFS` untouched during the regular season, but H2H regular-season counts must include the new game (check how H2H is structured before editing; keep totals consistent with games.js).
    - `WEEK_HIGH` / `WEEK_LOW`: +1 to the week's highest and lowest scorer.
    - `TOP_SCORES`, `LOW_SCORES`, `HIGH_LOSSES`, `LOW_WINS`, `BLOWOUTS`, `NAILBITERS`: insert the new game if it makes the list, keep sort order and length.
