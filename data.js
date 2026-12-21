@@ -114,8 +114,8 @@ const TRENDS = [ { wk:9, tnf:["Bucky Irving",150,"hit"], mnf:["Dalton Kincaid",5
    {sop} style tokens become manager links. Casual voice, no em dashes, facts only. */
 const HEADLINES = {
   week: 15,
-  lead: { title: "{sop} survives by 1.98,", em: "and Kurt's bench did it.",
-          text: "The defending champ got 28.2 from Christian McCaffrey and held off {kurt} 129.96 to 127.98. Kurt started Amon-Ra St. Brown (6.4) with Stefon Diggs (12.4) on his bench, and that one swap wins it. Every starter has played, so it's locked unless the stats change before it goes final after Monday night. Sop gets {jaxon} in the semis, and {sebas} gets {sam}." },
+  lead: { title: "{sop} survives by 1.98,", em: "and Kurt gets robbed.",
+          text: "The defending champ got 28.2 from Christian McCaffrey and held off {kurt} 129.96 to 127.98. Amon-Ra St. Brown got hurt in the first half Sunday night and never came back, stuck at 6.4. Stefon Diggs scored 12.4 on Kurt's bench, but he played at 1, so there was no fixing it. Brutal way to go out. Every starter has played, so it's locked unless the stats change before it goes final after Monday night. Sop gets {jaxon} in the semis, and {sebas} gets {sam}." },
   side: [
     { t: "{sebas} sends the 3 seed home", s: "Caleb Williams matched Josh Allen's 32.54 and Ja'Marr Chase added 27.1 in a 134.04 to 112.94 win. {jp} started CeeDee Lamb (4.1) with Jordan Addison (23.6) on the bench. Swap those plus Saquon for Jaylen Warren and JP moves on. He lost 5 of his last 6." },
     { t: "{ron} drops the week's high", s: "147.56 behind Tetairoa McMillan's 34.1. He started Fernando Mendoza (27.96) over Jordan Love (27.3) and got it right this time. {paul} loses by 36.74 and heads to the last-place game." },
