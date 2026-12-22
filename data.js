@@ -1,4 +1,4 @@
-/* ===== Woo Fantasy League data. ESPN league 848216391, pulled Dec 21 2026, plus the league history doc. ===== */
+/* ===== Woo Fantasy League data. ESPN league 848216391, pulled Dec 22 2026, plus the league history doc. ===== */
 const MANAGERS = {
   sop:   { name: "Sop",   full: "Michael Sopko",      aka: "" ,   div: "East" },
   kurt:  { name: "Kurt",  full: "Kurt Sommerfeld",    aka: "",    div: "West" },
@@ -25,19 +25,19 @@ const STANDINGS = {
 
 /* Head to head, rows/cols in ORDER. "regW.regL.playoffW.playoffL" (playoffs = championship bracket only) */
 const H2H = {
-  sop:["0.0.0.0","2.4.0.0","9.3.0.1","7.2.1.0","6.6.0.0","2.4.0.0","4.8.0.1","5.4.0.0","5.7.1.0","3.3.0.0"],
-  kurt:["4.2.0.0","0.0.0.0","4.2.0.0","7.5.0.0","3.3.0.0","6.6.0.1","4.4.0.1","8.4.0.1","5.5.0.0","6.6.0.0"],
+  sop:["0.0.0.0","2.4.1.0","9.3.0.1","7.2.1.0","6.6.0.0","2.4.0.0","4.8.0.1","5.4.0.0","5.7.1.0","3.3.0.0"],
+  kurt:["4.2.0.1","0.0.0.0","4.2.0.0","7.5.0.0","3.3.0.0","6.6.0.1","4.4.0.1","8.4.0.1","5.5.0.0","6.6.0.0"],
   sam:["3.9.1.0","2.4.0.0","0.0.0.0","5.2.0.0","3.9.0.0","2.5.0.0","5.7.0.0","5.4.0.0","6.6.0.1","4.3.0.0"],
   paul:["2.7.0.1","5.7.0.0","2.5.0.0","0.0.0.0","3.4.2.0","5.7.1.0","2.4.1.1","7.5.0.0","3.4.0.1","6.6.2.0"],
   rob:["6.6.0.0","3.3.0.0","9.3.0.0","4.3.0.2","0.0.0.0","6.4.0.0","3.9.0.0","1.5.0.0","2.10.0.0","2.5.0.0"],
   jaxon:["4.2.0.0","6.6.1.0","5.2.0.0","7.5.0.1","4.6.0.0","0.0.0.0","1.6.0.0","6.6.0.0","3.3.1.1","8.4.0.1"],
-  jp:["8.4.1.0","4.4.1.0","7.5.0.0","4.2.1.1","9.3.0.0","6.1.0.0","0.0.0.0","5.1.1.0","6.6.2.0","3.6.2.0"],
+  jp:["8.4.1.0","4.4.1.0","7.5.0.0","4.2.1.1","9.3.0.0","6.1.0.0","0.0.0.0","5.1.1.0","6.6.2.1","3.6.2.0"],
   dom:["4.5.0.0","4.8.1.0","4.5.0.0","5.7.0.0","5.1.0.0","6.6.0.0","1.5.0.1","0.0.0.0","1.5.0.0","5.7.0.0"],
-  sebas:["7.5.0.1","5.5.0.0","6.6.1.0","4.3.1.0","10.2.0.0","3.3.1.1","6.6.0.2","5.1.0.0","0.0.0.0","5.2.0.1"],
+  sebas:["7.5.0.1","5.5.0.0","6.6.1.0","4.3.1.0","10.2.0.0","3.3.1.1","6.6.1.2","5.1.0.0","0.0.0.0","5.2.0.1"],
   ron:["3.3.0.0","6.6.0.0","3.4.0.0","6.6.0.2","5.2.0.0","4.8.1.0","6.3.0.2","7.5.0.0","2.5.1.0","0.0.0.0"]
 };
-/* Championship bracket record [W, L] 2021-2025 */
-const PLAYOFFS = { sop:[2,2], kurt:[0,3], sam:[1,1], paul:[6,3], rob:[0,2], jaxon:[2,3], jp:[8,1], dom:[1,1], sebas:[3,5], ron:[2,4] };
+/* Championship bracket record [W, L] 2021 through 2026 so far */
+const PLAYOFFS = { sop:[3,2], kurt:[0,4], sam:[1,1], paul:[6,3], rob:[0,2], jaxon:[2,3], jp:[8,2], dom:[1,1], sebas:[4,5], ron:[2,4] };
 /* All-play record (vs every team, every week), regular season 2021 through 2026 wk 14 */
 const ALLPLAY = { sop:[372,384], kurt:[387,369], sam:[334,422], paul:[373,383], rob:[386,370], jaxon:[372,384], jp:[395,361], dom:[349,407], sebas:[449,307], ron:[363,393] };
 /* Weekly highest and lowest score counts, regular season */
@@ -67,12 +67,11 @@ const W26 = {
   ron:[[1,112.56,"jaxon",141.56],[2,136.52,"paul",108.56],[3,99.88,"kurt",95.74],[4,137.48,"sebas",123.92],[5,94.26,"dom",117.12],[6,104.74,"sam",127.06],[7,134.22,"sop",120.04],[8,140.3,"jp",145.86],[9,82.76,"jaxon",163.22],[10,82.7,"paul",90.82],[11,133.68,"kurt",141.36],[12,137.96,"rob",129],[13,139.46,"dom",102.12],[14,101.34,"sebas",127.28]]
 };
 /* Remaining 2026 schedule: [week, home, away] */
-const SCHEDULE_26 = [[15,"jp","sebas"],[15,"kurt","sop"],[15,"dom","rob"],[15,"ron","paul"]];
-const CURRENT_WEEK = 15;
+const SCHEDULE_26 = [[16,"jaxon","sop"],[16,"sam","sebas"],[16,"jp","kurt"],[16,"rob","ron"],[16,"dom","paul"]];
+const CURRENT_WEEK = 16;
 /* Live scores for the week in progress: [managerA, ptsA, managerB, ptsB]. Cleared once the week is final
    and the results go into GAMES / BRACKETS / CONSOLATION. note shows under the scores. */
-const LIVE_26 = { week: 15, note: "All starters done. Final after Monday night",
-  games: [["kurt",127.98,"sop",129.96],["jp",112.94,"sebas",134.04],["dom",79.4,"rob",121.7],["ron",147.56,"paul",110.82]] };
+const LIVE_26 = null;
 const TRADE_DEADLINE = "2026-11-18T12:00:00-05:00"; /* Wed Nov 18 at 12:00 PM ET, before Week 11 */
 const TRADE_DEADLINE_LABEL = "Wed, Nov 18 at noon";
 
@@ -96,7 +95,7 @@ const LAST_PLACE = [
 /* This season's last-place punishment, and the league rule */
 const PUNISHMENT_NOW = "24 Hour Bar Challenge";
 const SHAME_RULE = "Finish last, do the punishment. Skip it and you're kicked out of the league.";
-const WHALE = [[1,"paul",97.02],[2,"rob",77.5],[3,"kurt",95.74],[4,"sam",97.82],[5,"ron",84.32],[6,"ron",94.26],[7,"jaxon",83.6],[8,"dom",71.5],[9,"ron",82.76],[10,"ron",82.7],[11,"sebas",90.74],[12,"jp",71.34],[13,"kurt",84.2],[14,"jaxon",65.18]];
+const WHALE = [[1,"paul",97.02],[2,"rob",77.5],[3,"kurt",95.74],[4,"sam",97.82],[5,"ron",84.32],[6,"ron",94.26],[7,"jaxon",83.6],[8,"dom",71.5],[9,"ron",82.76],[10,"ron",82.7],[11,"sebas",90.74],[12,"jp",71.34],[13,"kurt",84.2],[14,"jaxon",65.18],[15,"dom",79.4]];
 /* [player, odds, result] */
 const SIGNS = [
   { wk:4, tnf:["Roman Wilson",460,"hit"],      snf:["Darren Waller",270,"miss"],   mnf:["Devaughn Vele",230,"hit"] },
@@ -113,18 +112,28 @@ const TRENDS = [ { wk:9, tnf:["Bucky Irving",150,"hit"], mnf:["Dalton Kincaid",5
 /* ===== Headlines + weekly recaps. Rewritten every week by the Tuesday update. =====
    {sop} style tokens become manager links. Casual voice, no em dashes, facts only. */
 const HEADLINES = {
-  week: 15,
-  lead: { title: "{sop} survives by 1.98,", em: "and Kurt gets robbed.",
-          text: "The defending champ got 28.2 from Christian McCaffrey and held off {kurt} 129.96 to 127.98. Amon-Ra St. Brown got hurt in the first half Sunday night and never came back, stuck at 6.4. Stefon Diggs scored 12.4 on Kurt's bench, but he played at 1, so there was no fixing it. Brutal way to go out. Every starter has played, so it's locked unless the stats change before it goes final after Monday night. Sop gets {jaxon} in the semis, and {sebas} gets {sam}." },
+  week: 16,
+  lead: { title: "{sebas} finally gets {jp},", em: "and the comeback keeps rolling.",
+          text: "JP beat Sebas in two Super Bowls (2021 and 2024). This time Sebas sent him home 134.04 to 112.94 in the quarterfinals. Caleb Williams went for 32.54 and Ja'Marr Chase added 27.1. Sebas was 1-5 in October and is 7-2 since. Next up is {sam}, who beat him twice this year by 37.38 and 33.86. Sebas knocked Sam out of the 2024 semis 175.28 to 136.46, though." },
   side: [
-    { t: "{sebas} sends the 3 seed home", s: "Caleb Williams matched Josh Allen's 32.54 and Ja'Marr Chase added 27.1 in a 134.04 to 112.94 win. {jp} started CeeDee Lamb (4.1) with Jordan Addison (23.6) on the bench. Swap those plus Saquon for Jaylen Warren and JP moves on. He lost 5 of his last 6." },
-    { t: "{ron} drops the week's high", s: "147.56 behind Tetairoa McMillan's 34.1. He started Fernando Mendoza (27.96) over Jordan Love (27.3) and got it right this time. {paul} loses by 36.74 and heads to the last-place game." },
-    { t: "{rob} rolls {dom}", s: "121.70 to 79.40 with Jahmyr Gibbs at 30.2 and Drake London at zero. Bryce Young scored 30.5 on his bench, his second straight week over 28 sitting down. Rob plays Ron for 7th." },
-    { t: "The last-place game is set", s: "{dom} vs {paul} in Week 16. Dom missed the playoffs on points at 7-7, Paul is 2-12. Loser does the 24 Hour Bar Challenge." }
+    { t: "{sop} vs {jaxon} for a spot in Super Bowl VI", s: "The defending champ survived Kurt by 1.98. Jaxon beat him 152.68 to 119.06 in Week 8 and is 4-2 against him in the regular season." },
+    { t: "{kurt} falls to 0-4 in the playoffs", s: "Amon-Ra got hurt Sunday night and stalled at 6.4 in a 1.98 loss. Kurt still hasn't won a playoff game. He plays {jp} in a placement game." },
+    { t: "Last-place game: {dom} vs {paul}", s: "Dom scored a week-low 79.40 and places the whale. He beat Paul twice this year, 113.78 to 108.72 and 109.84 to 98.98. Loser does the 24 Hour Bar Challenge." },
+    { t: "{ron} vs {rob} for 7th", s: "Ron hit a season-high 147.56 to stay out of the cellar. Rob has won 3 straight. Ron took the Week 12 meeting 137.96 to 129.00." }
   ]
 };
 /* RECAPS[year][week] = [{ a, b, t: headline, x: write-up }]. a/b match the game's managers in any order. */
 const RECAPS = { 2026: {
+  15: [
+    { a: "sop", b: "kurt", t: "The champ survives by 1.98",
+      x: "Christian McCaffrey (28.2) led a balanced 129.96, with Chris Olave (19.4), Cam Ward (18.76) and Harold Fannin Jr. (18.4) behind him. Sop even left Ashton Jeanty (22.5) and Pat Bryant (21.4) on the bench. DJ Moore (29.3) and Blake Corum (23.4) had Kurt in it, but Amon-Ra St. Brown got hurt in the first half Sunday night and stalled at 6.4. Stefon Diggs scored 12.4 on Kurt's bench, but he played at 1, so that's bad luck, not a bad call. Kurt falls to 0-4 all-time in the playoffs, and Sop gets Jaxon in the semis." },
+    { a: "sebas", b: "jp", t: "Sebas finally gets JP",
+      x: "Caleb Williams matched Josh Allen's 32.54 in the same game, and Ja'Marr Chase (27.1) won it from there. JP started CeeDee Lamb, who caught 2 balls for 4.1, while Jordan Addison scored 23.6 on his bench. Swap those and Saquon (7.6) for Jaylen Warren (4.9) and JP wins by 1.10. JP lost 5 of his last 6 and is out in round one. Sebas lost two Super Bowls to JP, this is his first playoff win over him, and he's 7-2 since starting 1-5." },
+    { a: "rob", b: "dom", t: "Rob cruises, Dom heads for the toilet bowl",
+      x: "Jahmyr Gibbs (30.2) and Luther Burden III (21.2) led Rob to 121.70, even with Drake London leaving in the second quarter with a concussion and a zero. Bryce Young scored 30.5 on Rob's bench, more than anyone in his lineup, for the second straight week over 28. Dom got 14 from George Pickens and nobody else cracked 13. His 79.40 was the low of the week, so he places the whale. Dom has lost 3 straight and plays Paul in the last-place game, and Rob plays Ron for 7th." },
+    { a: "ron", b: "paul", t: "Ron's season high keeps him out of the cellar",
+      x: "Tetairoa McMillan went for 34.1 and Fernando Mendoza added 27.96 for a 147.56, the week's top score and Ron's best of the year. He started Mendoza over Jordan Love (27.3) and got it right this time. Chuba Hubbard (26) and Brock Bowers (20) carried Paul, but Ladd McConkey (4.3) and Breece Hall (5.9) didn't. Khalil Shakir (25) and Kyle Pitts Sr. (17.7) on the bench only get him within 4.24. Paul is in the last-place game against Dom, who beat him twice this year." }
+  ],
   14: [
     { a: "sop", b: "dom", t: "The defending champ wins his way in",
       x: "Chris Olave (27.6), Tony Pollard (24.8) and Harold Fannin Jr. (16.5) carried Sop to 140.30 and the 5 seed. He even started Thursday pickup Shedeur Sanders (15.7) with Cam Ward's 21.54 on the bench. Jonathan Taylor (23.5) and Matthew Golden (25.4) kept Dom in it, but nothing on his bench closes 16.34. Dom lost his last two and misses at 7-7, out on points. He gets Rob in the consolation bracket." },
@@ -213,16 +222,16 @@ const RECAPS = { 2026: {
 
 /* Power ranking blurbs, 2026 */
 const BLURBS = {
-  jaxon: "9-5 and the 1 seed by 11.76 points. Rob held him to 65.18, but the bye was already locked. A week off, then the semis.",
-  sam: "Needed to beat JP's score by 91.70 and did it by 96.34. 192.48, 3rd best ever, and a bye. JSN went for 42.1.",
-  jp: "Lost 4 of his last 5 and slid from the 1 seed to the 3. Gets Sebas in the quarterfinals.",
-  kurt: "Knocked JP out of the bye and grabbed the 4 seed at 8-6. Gets the defending champ next.",
-  sop: "Beat Dom to get in. The defending champ is the 5 seed at 7-7, and Olave went for 27.6.",
-  sebas: "Was 1-5. Went 6-2 the rest of the way and grabbed the 6 seed. Gets JP.",
-  dom: "Lost his last two and missed on points at 7-7. Now it's Rob, and the loser goes to the last-place game.",
-  rob: "Beat the 1 seed by 64.32 with Bryce Young's 28.18 on the bench. 6-8, 8 seed, gets Dom.",
-  ron: "Lost the play-in with Jordan Love's 29.28 on the bench. Gets Paul, and the loser plays for last.",
-  paul: "Season-high 130.04 and still lost by 62.44. 2-12. Beat Ron and he stays out of the last-place game."
+  jaxon: "Bye week done. The 1 seed gets the defending champ, and he beat Sop 152.68 to 119.06 in Week 8.",
+  sam: "Rested up as the 2 seed. Beat Sebas twice this year, but Sebas knocked him out of the 2024 semis.",
+  sop: "Survived Kurt by 1.98 with McCaffrey's 28.2. The defending champ is two wins from going back to back.",
+  sebas: "1-5 to the semis. Lost two Super Bowls to JP and finally beat him in the playoffs. Caleb Williams went for 32.54.",
+  kurt: "Lost by 1.98 after Amon-Ra got hurt Sunday night. 0-4 all-time in the playoffs. Plays JP in a placement game.",
+  jp: "Lost 5 of his last 6 and went out in round one. Jordan Addison's 23.6 sat on the bench while CeeDee scored 4.1.",
+  rob: "Three straight wins. Bryce Young outscored everyone in his lineup from the bench again. Plays Ron for 7th.",
+  ron: "Season-high 147.56 with McMillan at 34.1. Safe from the last-place game, plays Rob for 7th.",
+  dom: "79.40, the week's low, and a third straight loss. One more and he does the 24 Hour Bar Challenge.",
+  paul: "Lost by 36.74 and now it's the last-place game. Dom already beat him twice this year."
 };
 
 /* Playoffs: 6 teams. Week 15 quarterfinals (3v6, 4v5), seeds 1 and 2 on bye.
@@ -240,7 +249,8 @@ const BRACKETS = {
   2022: [[15,"sebas",115.58,"ron",132.4],[15,"dom",91.76,"kurt",86.42],[16,"jaxon",98.78,"ron",101.9],[16,"jp",154.76,"dom",90.94],[17,"jp",129.52,"ron",129.26]],
   2023: [[15,"ron",92.44,"paul",122.82],[15,"sebas",161.26,"jaxon",163.3],[16,"jp",134.1,"paul",159.34],[16,"kurt",96.86,"jaxon",153],[17,"paul",89.58,"jaxon",80.6]],
   2024: [[15,"sop",144.62,"sam",192.38],[15,"jp",142.9,"ron",106.86],[16,"sebas",175.28,"sam",136.46],[16,"paul",100.84,"jp",124.26],[17,"sebas",121.62,"jp",131.74]],
-  2025: [[15,"sebas",113.44,"jaxon",112.3],[15,"rob",104.76,"paul",141.2],[16,"sop",146.1,"sebas",99.52],[16,"ron",110.68,"paul",121.3],[17,"sop",139.38,"paul",78]]
+  2025: [[15,"sebas",113.44,"jaxon",112.3],[15,"rob",104.76,"paul",141.2],[16,"sop",146.1,"sebas",99.52],[16,"ron",110.68,"paul",121.3],[17,"sop",139.38,"paul",78]],
+  2026: [[15,"kurt",127.98,"sop",129.96],[15,"jp",112.94,"sebas",134.04]]
 };
 const SEASON_WEEKS = { regular: 14, quarterfinal: 15, semifinal: 16, championship: 17 };
 /* Original team badge colors (not ESPN logos) */
@@ -254,5 +264,6 @@ const CONSOLATION = {
   2022: [[15,"r1","rob",123.88,"sam",102.72],[15,"r1","sop",107.48,"paul",123.3],[16,"7th","rob",88.6,"paul",148.7],[16,"last","sam",142.8,"sop",99.36]],
   2023: [[15,"r1","dom",114.36,"sop",97.82],[15,"r1","rob",77.64,"sam",122.04],[16,"7th","dom",95.72,"sam",107.02],[16,"last","sop",135.72,"rob",134.8]],
   2024: [[15,"r1","kurt",96.14,"rob",106.34],[15,"r1","jaxon",112.56,"dom",100.86],[16,"7th","rob",152.72,"jaxon",146.98],[16,"last","kurt",105.98,"dom",138.44]],
-  2025: [[15,"r1","jp",158.94,"sam",143.96],[15,"r1","kurt",151.6,"dom",96.8],[16,"7th","jp",113.58,"kurt",86.64],[16,"last","sam",101.9,"dom",127.6]]
+  2025: [[15,"r1","jp",158.94,"sam",143.96],[15,"r1","kurt",151.6,"dom",96.8],[16,"7th","jp",113.58,"kurt",86.64],[16,"last","sam",101.9,"dom",127.6]],
+  2026: [[15,"r1","dom",79.4,"rob",121.7],[15,"r1","ron",147.56,"paul",110.82]]
 };

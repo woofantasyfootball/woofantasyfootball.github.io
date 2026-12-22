@@ -583,7 +583,7 @@ nav.tabs a .caret { font-size: 11px; margin-left: 4px; opacity: 0.6; }
         </div>
         <div class="card" id="home-recaps"></div>
         <div class="card">
-          <div class="card-head"><h3 id="mu-title">Week 15 Matchups</h3><span class="muted" style="font-size:14px">Tap a game for lineups</span></div>
+          <div class="card-head"><h3 id="mu-title">Week 16 Matchups</h3><span class="muted" style="font-size:14px">Tap a game for lineups</span></div>
           <div class="matchups" id="matchups"></div>
         </div>
         <div class="card">
@@ -654,7 +654,7 @@ nav.tabs a .caret { font-size: 11px; margin-left: 4px; opacity: 0.6; }
   <!-- ROSTERS -->
   <section class="view" id="view-rosters">
     <h2 class="page-title">Rosters</h2>
-    <p class="page-sub">Every team's roster. 2026 is the current lineup for Week 15. Past seasons show the roster each team finished the year with.</p>
+    <p class="page-sub">Every team's roster. 2026 is the current lineup for Week 16. Past seasons show the roster each team finished the year with.</p>
     <div class="team-strip" id="team-strip" role="group" aria-label="Pick a team"></div>
     <div class="card roster-hero" id="roster-hero"></div>
     <div class="roster-grid">
@@ -788,7 +788,7 @@ nav.tabs a .caret { font-size: 11px; margin-left: 4px; opacity: 0.6; }
   </section>
 </main>
 
-<footer><div class="wrap">Woo Fantasy League. Scores and standings from the league's ESPN page through Week 14 of 2026. Titles, punishments, and side bets from the league history doc.</div></footer>
+<footer><div class="wrap">Woo Fantasy League. Scores and standings from the league's ESPN page through Week 15 of 2026. Titles, punishments, and side bets from the league history doc.</div></footer>
 
 <script>
 /* Display preferences, remembered in this browser only */
@@ -944,42 +944,48 @@ function bmGame(y, tag, a, b, seeds, game, isFinal) {
     const pa = game[1] === a ? game[2] : game[4], pb = game[1] === b ? game[2] : game[4];
     rows = bmRow(y, a, sd(a), pa, pa > pb ? "win" : "lose") + bmRow(y, b, sd(b), pb, pb > pa ? "win" : "lose");
   } else {
-    rows = (a ? bmRow(y, a, sd(a), null, "") : bmRow(y, null, "", null, a === null ? "TBD" : "TBD")) + (typeof b === "string" && seeds.includes(b) ? bmRow(y, b, sd(b), null, "") : bmRow(y, null, "", null, b || "TBD"));
+    rows = (a && seeds.includes(a) ? bmRow(y, a, sd(a), null, "") : bmRow(y, null, "", null, a || "TBD")) + (typeof b === "string" && seeds.includes(b) ? bmRow(y, b, sd(b), null, "") : bmRow(y, null, "", null, b || "TBD"));
   }
   return `<div class="bm${isFinal ? " final" : ""}"><div class="bm-tag">${tag}</div>${rows}</div>`;
 }
 function drawBracket() {
   document.querySelectorAll("#po-years button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.y === poYear)));
-  const y = poYear, seeds = seedsFor(y), live = y === CUR, G = live ? [] : BRACKETS[y];
+  const y = poYear, seeds = seedsFor(y), live = y === CUR, G = BRACKETS[y] || [];
   const find = (wk, m) => G.find((g) => g[0] === wk && (g[1] === m || g[3] === m));
   const winner = (g) => (g ? (g[2] > g[4] ? g[1] : g[3]) : null);
+  /* a finished game from BRACKETS, or live scores from LIVE_26 during the current week */
+  const pick = (wk, a, b) => { const g = a ? find(wk, a) : null; if (g) return g; if (!live || CURRENT_WEEK !== wk || !a || !b) return null;
+    const lg = liveGame(a, b); return lg ? [wk, a, livePts(lg, a), b, livePts(lg, b)] : null; };
+  const isLive = (wk, g) => live && g && !find(wk, g[1]);
+  const tag = (txt, wk, g) => txt + (isLive(wk, g) ? ` &middot; <span style="color:var(--miss)">Live</span>` : "");
   const [s1, s2, s3, s4, s5, s6] = seeds;
-  const lv = (a, b) => { const g = live && CURRENT_WEEK === 15 ? liveGame(a, b) : null; return g ? [15, a, livePts(g, a), b, livePts(g, b)] : null; };
-  const qA = live ? lv(s4, s5) : find(15, s4), qB = live ? lv(s3, s6) : find(15, s3);
-  const liveTag = qA || qB ? ` &middot; <span style="color:var(--miss)">Live</span>` : "";
-  const wA = winner(qA), wB = winner(qB);
-  const sA = live ? null : find(16, s1), sB = live ? null : find(16, s2);
-  const fin = live ? null : G.find((g) => g[0] === 17);
-  const champ = winner(fin);
+  const qA = pick(15, s4, s5), qB = pick(15, s3, s6);
+  const wA = find(15, s4) ? winner(qA) : null, wB = find(15, s3) ? winner(qB) : null;
+  const sA = pick(16, s1, wA), sB = pick(16, s2, wB);
+  const fA = find(16, s1) ? winner(sA) : null, fB = find(16, s2) ? winner(sB) : null;
+  const fin = pick(17, fA, fB);
+  const champ = fin && find(17, fin[1]) ? winner(fin) : null;
+  const sb = ["I","II","III","IV","V","VI","VII","VIII"][y - 2021];
+  const note = live && LIVE_26 && LIVE_26.week === CURRENT_WEEK ? `<div class="muted" style="font-size:14px">${esc(LIVE_26.note)}</div>` : "";
   const byeBox = (m) => `<div class="bm bye"><div class="bm-tag">Bye week</div>${bmRow(y, m, seeds.indexOf(m) + 1, null, "")}</div>`;
   $("#bracket").innerHTML = `
     <div class="round"><div class="round-head">Week 15<span>Quarterfinals</span></div><div class="round-body">
-      ${live && (qA || qB) ? `<div class="muted" style="font-size:14px">${esc(LIVE_26.note)}</div>` : ""}
+      ${CURRENT_WEEK === 15 ? note : ""}
       ${byeBox(s1)}
-      ${bmGame(y, "4 vs 5" + (live ? liveTag : ""), s4, s5, seeds, qA)}
-      ${bmGame(y, "3 vs 6" + (live ? liveTag : ""), s3, s6, seeds, qB)}
+      ${bmGame(y, tag("4 vs 5", 15, qA), s4, s5, seeds, qA)}
+      ${bmGame(y, tag("3 vs 6", 15, qB), s3, s6, seeds, qB)}
       ${byeBox(s2)}
     </div></div>
     <div class="round"><div class="round-head">Week 16<span>Semifinals</span></div><div class="round-body">
-      ${live ? bmGame(y, "1 seed vs 4/5 winner", s1, "Winner of 4 vs 5", seeds, null) : bmGame(y, "Semifinal", s1, wA, seeds, sA)}
-      ${live ? bmGame(y, "2 seed vs 3/6 winner", s2, "Winner of 3 vs 6", seeds, null) : bmGame(y, "Semifinal", s2, wB, seeds, sB)}
+      ${live && CURRENT_WEEK === 16 ? note : ""}
+      ${bmGame(y, tag(live ? "1 seed vs 4/5 winner" : "Semifinal", 16, sA), s1, wA || "Winner of 4 vs 5", seeds, sA)}
+      ${bmGame(y, tag(live ? "2 seed vs 3/6 winner" : "Semifinal", 16, sB), s2, wB || "Winner of 3 vs 6", seeds, sB)}
     </div></div>
     <div class="round"><div class="round-head">Week 17<span>Championship</span></div><div class="round-body">
-      <div><img class="final-trophy" src="img/trophy.webp" alt="" width="62" height="170">${live ? `<div class="bm final"><div class="bm-tag">&#9733; Super Bowl ${["I","II","III","IV","V","VI"][y - 2021]} &middot; Week 17</div>${bmRow(y, null, "", null, "Semifinal winner")}${bmRow(y, null, "", null, "Semifinal winner")}</div>`
-        : bmGame(y, `&#9733; Super Bowl ${["I","II","III","IV","V"][y - 2021]} &middot; Week 17`, fin[1], fin[3], seeds, fin, true)}
-      ${champ ? `<div class="champ-banner">${esc(N(champ))} wins it all<div><a href="#sb-${y}" style="font-family:var(--label);font-size:15px;letter-spacing:0.04em;color:var(--lamp);text-decoration:none">See the box score &rarr;</a></div></div>` : `<div class="champ-banner muted" style="font-size:18px">Crowned Week 17</div>`}</div>
+      <div><img class="final-trophy" src="img/trophy.webp" alt="" width="62" height="170">${bmGame(y, tag(`&#9733; Super Bowl ${sb} &middot; Week 17`, 17, fin), fA || "Semifinal winner", fB || "Semifinal winner", seeds, fin, true)}
+      ${champ ? `<div class="champ-banner">${esc(N(champ))} wins it all${live ? "" : `<div><a href="#sb-${y}" style="font-family:var(--label);font-size:15px;letter-spacing:0.04em;color:var(--lamp);text-decoration:none">See the box score &rarr;</a></div>`}</div>` : `<div class="champ-banner muted" style="font-size:18px">Crowned Week 17</div>`}</div>
     </div></div>`;
-  $("#bubble-wrap").style.display = live ? "" : "none";
+  $("#bubble-wrap").style.display = live && CURRENT_WEEK <= 15 ? "" : "none";
   const pw = document.getElementById("paths-wrap"); if (pw) pw.style.display = live ? "" : "none";
   drawConsolation();
 }
@@ -988,8 +994,11 @@ function drawConsolation() {
   const seeds10 = [...STANDINGS[y]].sort((a, b) => a[6] - b[6]).map((r) => r[0]);
   const [s7, s8, s9, s10] = seeds10.slice(6, 10);
   const sd = (m) => seeds10.indexOf(m) + 1;
-  const G = live ? [] : CONSOLATION[y];
+  const G = CONSOLATION[y] || [];
   const find = (wk, kind, m) => G.find((g) => g[0] === wk && g[1] === kind && (g[2] === m || g[4] === m));
+  const pick = (wk, kind, a, b) => { const g = a ? find(wk, kind, a) : null; if (g) return g; if (!live || CURRENT_WEEK !== wk || !a || !b) return null;
+    const lg = liveGame(a, b); return lg ? [wk, kind, a, livePts(lg, a), b, livePts(lg, b)] : null; };
+  const tag = (txt, g) => txt + (live && g && !find(g[0], g[1], g[2]) ? ` &middot; <span style="color:var(--miss)">Live</span>` : "");
   const row = (m, pts, state) => m ? bmRow(y, m, sd(m), pts, state) : bmRow(y, null, "", null, state);
   const game = (tag, a, b, g, cls, lastGame) => {
     let rows;
@@ -998,21 +1007,21 @@ function drawConsolation() {
     else rows = (seeds10.includes(a) ? row(a, null, "") : row(null, null, a)) + (seeds10.includes(b) ? row(b, null, "") : row(null, null, b));
     return `<div class="bm ${cls || ""}"><div class="bm-tag">${tag}</div>${rows}</div>`;
   };
-  const lvc = (a, b) => { const g = live && CURRENT_WEEK === 15 ? liveGame(a, b) : null; return g ? [15, "r1", a, livePts(g, a), b, livePts(g, b)] : null; };
-  const g1 = live ? lvc(s7, s8) : find(15, "r1", s7), g2 = live ? lvc(s9, s10) : find(15, "r1", s9);
-  const cTag = live && (g1 || g2) ? ` &middot; <span style="color:var(--miss)">Live</span>` : "";
+  const g1 = pick(15, "r1", s7, s8), g2 = pick(15, "r1", s9, s10);
+  const d1 = g1 && find(15, "r1", s7), d2 = g2 && find(15, "r1", s9);
   const w = (g) => (g[3] > g[5] ? g[2] : g[4]), l = (g) => (g[3] > g[5] ? g[4] : g[2]);
-  const g7 = live ? null : G.find((g) => g[1] === "7th"), gl = live ? null : G.find((g) => g[1] === "last");
-  const lastLoser = gl ? l(gl) : null;
+  const w1 = d1 ? w(g1) : "Winner of 7 vs 8", w2 = d2 ? w(g2) : "Winner of 9 vs 10", l1 = d1 ? l(g1) : "Loser of 7 vs 8", l2 = d2 ? l(g2) : "Loser of 9 vs 10";
+  const g7 = pick(16, "7th", d1 ? w1 : null, d2 ? w2 : null), gl = pick(16, "last", d1 ? l1 : null, d2 ? l2 : null);
+  const lastLoser = gl && find(16, "last", gl[2]) ? l(gl) : null;
   const pun = live ? PUNISHMENT_NOW : (LAST_PLACE.find((x) => x.year === y) || {}).punishment;
   $("#consol").innerHTML = `
     <div class="round"><div class="round-head">Week 15<span>Consolation round</span></div><div class="round-body">
-      ${game("7 vs 8" + cTag, s7, s8, g1)}
-      ${game("9 vs 10" + cTag, s9, s10, g2)}
+      ${game(tag("7 vs 8", g1), s7, s8, g1)}
+      ${game(tag("9 vs 10", g2), s9, s10, g2)}
     </div></div>
     <div class="round"><div class="round-head">Week 16<span>Placement games</span></div><div class="round-body">
-      ${live ? game("7th place game", "Winner of 7 vs 8", "Winner of 9 vs 10", null) : game("7th place game", w(g1), w(g2), g7)}
-      <div>${live ? game("&#9888; Last place game", "Loser of 7 vs 8", "Loser of 9 vs 10", null, "lastgame") : game("&#9888; Last place game", l(g1), l(g2), gl, "lastgame", true)}
+      ${game(tag("7th place game", g7), w1, w2, g7)}
+      <div>${game(tag("&#9888; Last place game", gl), l1, l2, gl, "lastgame", !!lastLoser)}
       <div class="shame-banner">${lastLoser ? `${esc(N(lastLoser))} finishes last` : "Loser finishes last"}<small>Punishment: ${esc(pun || "")}</small></div></div>
     </div></div>`;
 }
@@ -1066,9 +1075,9 @@ function deadlineTxt() {
 }
 (function crawl() {
   const items = [];
-  const lastWk = W26.sop.length, seen = new Set();
-  ORDER.forEach((m) => { const g = W26[m][lastWk - 1]; const k = [m, g[2]].sort().join("-"); if (seen.has(k)) return; seen.add(k);
-    const [w, wp, l, lp] = g[1] > g[3] ? [m, g[1], g[2], g[3]] : [g[2], g[3], m, g[1]];
+  const lastWk = Math.max(...GAMES[CUR].filter((g) => g.pa != null).map((g) => g.wk));
+  GAMES[CUR].filter((g) => g.wk === lastWk && g.pa != null).forEach((g) => {
+    const [w, wp, l, lp] = g.pa > g.pb ? [g.a, g.pa, g.b, g.pb] : [g.b, g.pb, g.a, g.pa];
     items.push(`<span class="crawl-item"><i>WK ${lastWk} FINAL</i><b>${esc(team26(w)[1].trim())} ${f2(wp)}</b>, ${esc(team26(l)[1].trim())} ${f2(lp)}</span>`); });
   SCHEDULE_26.filter((g) => g[0] === CURRENT_WEEK).forEach((g) => { const lg = liveGame(g[1], g[2]); if (lg) { items.push(`<span class="crawl-item"><i>WK ${CURRENT_WEEK} LIVE</i>${esc(N(g[1]))} ${f2(livePts(lg, g[1]))}, ${esc(N(g[2]))} ${f2(livePts(lg, g[2]))}</span>`); return; } items.push(`<span class="crawl-item"><i>WK ${CURRENT_WEEK}</i>${esc(N(g[1]))} (${team26(g[1])[2]}-${team26(g[1])[3]}) vs ${esc(N(g[2]))} (${team26(g[2])[2]}-${team26(g[2])[3]})</span>`); });
   if (HEADLINES.kicker) items.unshift(`<span class="crawl-item"><i>BREAKING</i>${esc(HEADLINES.lead.title.replace(/\{(\w+)\}/g, (_, m) => N(m)))} ${esc(HEADLINES.lead.em)}</span>`);
